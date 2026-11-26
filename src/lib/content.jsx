@@ -1,60 +1,55 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import * as seed from '../data/seed'
-import { supabase, BUCKET } from './supabase'
 import { resizeToWebp } from './media'
 
 // Contenido editable del sitio: proyectos, productos y materiales.
-// Con Supabase configurado se lee y se guarda en la base; sin él, el panel trabaja en "modo demo"
-// y los cambios quedan en este navegador (localStorage) por encima del contenido inicial.
+// Con la base (Turso, vía /api) configurada se lee y se guarda ahí; si /api no responde, el panel
+// trabaja en "modo demo" y los cambios quedan en este navegador (localStorage) sobre el contenido inicial.
 export const TYPES = ['projects', 'products', 'materials']
 const DEMO_KEY = 'gecko-cms-v1'
-const mode = supabase ? 'supabase' : 'demo'
+
+async function call(path, opts = {}) {
+  const r = await fetch(path, { credentials: 'same-origin', ...opts, headers: { 'Content-Type': 'application/json', ...opts.headers } })
+  const json = (r.headers.get('content-type') || '').includes('json') ? await r.json() : null
+  if (!r.ok || !json) throw Object.assign(new Error(json?.error || 'No pudimos conectar con el servidor.'), { status: r.status, offline: !json })
+  return json
+}
+const post = (path, data) => call(path, { method: 'POST', body: JSON.stringify(data) })
+const toB64 = (blob) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(blob) })
 
 const withOrder = (list) => list.map((x, i) => ({ published: true, ...x, order: x.order ?? (x.featured ? x.featured - 100 : i) }))
-const initial = () => {
-  const base = { projects: withOrder(seed.projects), products: withOrder(seed.products), materials: withOrder(seed.materials) }
-  if (mode !== 'demo') return base
-  try { return { ...base, ...JSON.parse(localStorage.getItem(DEMO_KEY) || '{}') } } catch { return base }
-}
+const base = () => ({ projects: withOrder(seed.projects), products: withOrder(seed.products), materials: withOrder(seed.materials) })
+const demoData = () => { try { return { ...base(), ...JSON.parse(localStorage.getItem(DEMO_KEY) || '{}') } } catch { return base() } }
 const sortList = (l) => [...l].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-const fromRow = (r) => ({ ...r.data, slug: r.slug, published: r.published, order: r.sort })
-const toRow = (x) => ({ slug: x.slug, data: x, published: x.published !== false, sort: x.order ?? 0, updated_at: new Date().toISOString() })
 
 const Ctx = createContext(null)
 
 export function ContentProvider({ children }) {
-  const [data, setData] = useState(initial)
-  const [ready, setReady] = useState(mode === 'demo')
+  const [data, setData] = useState(base)
+  const [mode, setMode] = useState('loading') // loading → turso | demo
+  const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
-  const [session, setSession] = useState(null)
+  const [session, setSession] = useState(undefined) // undefined = todavía no se sabe
 
-  const load = useCallback(async () => {
-    if (!supabase) return
+  const load = useCallback(async (fresh) => {
     try {
-      const res = await Promise.all(TYPES.map((t) => supabase.from(t).select('slug,data,published,sort').order('sort')))
-      const bad = res.find((r) => r.error)
-      if (bad) throw bad.error
-      const next = Object.fromEntries(TYPES.map((t, i) => [t, res[i].data.map(fromRow)]))
+      const r = await call(`/api/content${fresh ? `?fresh=${Date.now()}` : ''}`)
+      setMode('turso')
       // base recién creada y vacía: se muestra el contenido inicial hasta que se importe
-      if (TYPES.every((t) => next[t].length === 0)) next.empty = true
-      setData((d) => (next.empty ? { ...d, empty: true } : next))
+      setData((d) => (r.empty ? { ...d, empty: true } : { projects: r.projects, products: r.products, materials: r.materials }))
     } catch (e) {
-      setError('No pudimos cargar el contenido actualizado. Se muestra la última versión publicada.')
-      console.error(e)
+      if (e.offline || e.status === 503) { setMode('demo'); setData(demoData()) }
+      else { setMode('turso'); setError('No pudimos cargar el contenido actualizado. Se muestra la última versión publicada.'); console.error(e) }
     } finally {
       setReady(true)
     }
   }, [])
 
   useEffect(() => { load() }, [load])
-  useEffect(() => {
-    if (!supabase) return
-    supabase.auth.getSession().then(({ data: s }) => setSession(s.session))
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
-    return () => sub.subscription.unsubscribe()
-  }, [])
+  const checkSession = useCallback(() => call('/api/auth').then((r) => setSession(r.logged ? {} : null)).catch(() => setSession(null)), [])
+  useEffect(() => { if (mode === 'turso') checkSession() }, [mode, checkSession])
 
-  const persistDemo = (next) => { try { localStorage.setItem(DEMO_KEY, JSON.stringify({ projects: next.projects, products: next.products, materials: next.materials })) } catch { throw new Error('El navegador no tiene más espacio para el modo demo. Usá fotos más livianas o conectá Supabase.') } }
+  const persistDemo = (next) => { try { localStorage.setItem(DEMO_KEY, JSON.stringify({ projects: next.projects, products: next.products, materials: next.materials })) } catch { throw new Error('El navegador no tiene más espacio para el modo demo. Usá fotos más livianas o conectá la base de datos.') } }
 
   const api = useMemo(() => {
     const replace = (type, item, prevSlug) => setData((d) => {
@@ -74,58 +69,41 @@ export function ContentProvider({ children }) {
         if (!item.slug) throw new Error('Falta el identificador (slug).')
         const clash = data[type].find((x) => x.slug === item.slug && x.slug !== prevSlug)
         if (clash) throw new Error(`Ya existe otro elemento con el identificador "${item.slug}".`)
-        if (supabase) {
-          const { error: e } = await supabase.from(type).upsert(toRow(item))
-          if (e) throw new Error(e.message)
-          if (prevSlug && prevSlug !== item.slug) await supabase.from(type).delete().eq('slug', prevSlug)
-        }
+        if (mode === 'turso') await post('/api/content', { action: 'save', type, item, prevSlug })
         replace(type, item, prevSlug)
       },
       async remove(type, slug) {
-        if (supabase) {
-          const { error: e } = await supabase.from(type).delete().eq('slug', slug)
-          if (e) throw new Error(e.message)
-        }
+        if (mode === 'turso') await post('/api/content', { action: 'remove', type, slug })
         setData((d) => { const next = { ...d, [type]: d[type].filter((x) => x.slug !== slug) }; if (mode === 'demo') persistDemo(next); return next })
       },
       async reorder(type, slugs) {
         const list = slugs.map((s, i) => ({ ...data[type].find((x) => x.slug === s), order: i }))
-        if (supabase) {
-          const { error: e } = await supabase.from(type).upsert(list.map(toRow))
-          if (e) throw new Error(e.message)
-        }
+        if (mode === 'turso') await post('/api/content', { action: 'reorder', type, slugs })
         setData((d) => { const next = { ...d, [type]: list }; if (mode === 'demo') persistDemo(next); return next })
       },
       // Sube una foto en dos tamaños (640 y 1600 px, WebP) y devuelve la ruta base.
       async upload(file) {
         const [small, big] = await Promise.all([resizeToWebp(file, 640), resizeToWebp(file, 1600)])
-        if (!supabase) {
+        if (mode !== 'turso') {
           return await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(big) })
         }
-        const id = `uploads/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
-        for (const [blob, w] of [[small, 640], [big, 1600]]) {
-          const { error: e } = await supabase.storage.from(BUCKET).upload(`${id}-${w}.webp`, blob, { contentType: 'image/webp', cacheControl: '31536000' })
-          if (e) throw new Error(`No se pudo subir la foto: ${e.message}`)
-        }
-        return supabase.storage.from(BUCKET).getPublicUrl(id).data.publicUrl
+        const files = [{ w: 640, data: await toB64(small) }, { w: 1600, data: await toB64(big) }]
+        return (await post('/api/upload', { files })).url
       },
-      // Copia el contenido inicial a una base de Supabase vacía.
+      // Copia el contenido inicial a la base vacía.
       async importSeed() {
-        const all = initial()
-        for (const t of TYPES) {
-          const { error: e } = await supabase.from(t).upsert(all[t].map(toRow))
-          if (e) throw new Error(e.message)
-        }
-        await load()
+        await post('/api/content', { action: 'import', all: base() })
+        await load(true)
       },
-      resetDemo() { localStorage.removeItem(DEMO_KEY); setData(initial()) },
-      async signIn(email, password) {
-        const { error: e } = await supabase.auth.signInWithPassword({ email, password })
-        if (e) throw new Error(e.message === 'Invalid login credentials' ? 'Email o contraseña incorrectos.' : e.message)
+      resetDemo() { localStorage.removeItem(DEMO_KEY); setData(base()) },
+      async signIn(user, password) {
+        await post('/api/auth', { user, password })
+        await checkSession()
+        await load(true)
       },
-      signOut: () => supabase?.auth.signOut(),
+      async signOut() { await call('/api/auth', { method: 'DELETE' }).catch(() => {}); setSession(null) },
     }
-  }, [data, ready, error, session, load])
+  }, [data, mode, ready, error, session, load, checkSession])
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>
 }

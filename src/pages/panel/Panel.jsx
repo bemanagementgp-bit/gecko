@@ -14,21 +14,21 @@ const TYPES = {
 
 function Login() {
   const { signIn } = useContent()
-  const [email, setEmail] = useState('')
+  const [user, setUser] = useState('')
   const [pw, setPw] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const submit = async (e) => {
     e.preventDefault(); setBusy(true); setError('')
-    try { await signIn(email, pw) } catch (err) { setError(err.message) } finally { setBusy(false) }
+    try { await signIn(user, pw) } catch (err) { setError(err.message) } finally { setBusy(false) }
   }
   return (
     <div className="grid min-h-screen place-items-center bg-naranja p-4">
       <form onSubmit={submit} className="frame grid w-full max-w-[420px] gap-4 bg-blanco p-8">
         <Logo className="h-9 w-auto justify-self-start" />
         <h1 className="text-[34px]">Panel de contenido</h1>
-        <label className="grid gap-1.5"><span className="text-[14px] font-extrabold uppercase tracking-wider text-tinta2">Email</span>
-          <input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className="field" /></label>
+        <label className="grid gap-1.5"><span className="text-[14px] font-extrabold uppercase tracking-wider text-tinta2">Usuario</span>
+          <input id="user" autoComplete="username" autoCapitalize="none" autoFocus value={user} onChange={(e) => setUser(e.target.value)} className="field" /></label>
         <label className="grid gap-1.5"><span className="text-[14px] font-extrabold uppercase tracking-wider text-tinta2">Contraseña</span>
           <input id="password" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} className="field" /></label>
         {error && <p role="alert" className="font-bold text-hondo">{error}</p>}
@@ -213,7 +213,8 @@ export default function Panel() {
   const [menu, setMenu] = useState(false)
   useEffect(() => { document.documentElement.classList.remove('lenis', 'lenis-smooth') }, [])
   const valid = useMemo(() => !type || TYPES[type], [type])
-  if (c.mode === 'supabase' && !c.session) return <Login />
+  if (c.mode === 'loading' || (c.mode === 'turso' && c.session === undefined)) return <div className="grid min-h-screen place-items-center bg-naranja text-[20px] font-bold">Cargando…</div>
+  if (c.mode === 'turso' && !c.session) return <Login />
   return (
     <div className="min-h-screen bg-papel md:grid md:grid-cols-[260px_minmax(0,1fr)]">
       <title>Panel · gecko</title>
@@ -225,7 +226,7 @@ export default function Panel() {
         ))}
         <div className="mt-auto grid gap-2 text-[16px]">
           <a href="/" target="_blank" rel="noopener" className="font-bold text-humo hover:text-blanco">Ver el sitio ↗</a>
-          {c.mode === 'supabase' && <button type="button" onClick={c.signOut} className="text-left font-bold text-humo hover:text-blanco">Cerrar sesión</button>}
+          {c.mode === 'turso' && <button type="button" onClick={c.signOut} className="text-left font-bold text-humo hover:text-blanco">Cerrar sesión</button>}
         </div>
       </aside>
       <div className="min-w-0">
