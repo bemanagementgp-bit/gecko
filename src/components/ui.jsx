@@ -29,12 +29,6 @@ export function Eyebrow({ children, className = 'text-hondo' }) {
   return <p className={`eyebrow ${className}`}>{children}</p>
 }
 
-// Marca visible solo en desarrollo para contenido que gecko todavía tiene que reemplazar.
-export function Placeholder({ show, className = '' }) {
-  if (!show || !import.meta.env.DEV) return null
-  return <span className={`pointer-events-none absolute left-2.5 top-2.5 z-10 bg-blanco px-1.5 text-[11px] font-extrabold uppercase tracking-widest text-hondo ${className}`}>Contenido de ejemplo</span>
-}
-
 // Foto con el frame del manual. Sin `src` muestra un pattern de la marca en su lugar.
 export function Photo({ src, alt = '', variant = 0, ratio = 'aspect-[4/3]', className = '', frame = true, sizes, eager, imgClass = '', children }) {
   return (

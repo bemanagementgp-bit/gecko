@@ -24,7 +24,7 @@ export default function Contacto() {
       <meta name="description" content="Contanos tu proyecto: fachadas, cartelería, P.O.P., stands o producción gráfica. gecko, La Plata." />
 
       <PageHero eyebrow="Contacto" title="Dejá tu huella."
-        lead="Contanos qué necesitás en cuatro pasos. Con esos datos te respondemos con una propuesta concreta."
+        lead="Cuatro pasos y te respondemos con una propuesta concreta."
         media={{ type: 'video', src: '/media/taller/letras' }}>
         <HeroChip solid onClick={() => document.getElementById('formulario-contacto')?.scrollIntoView({ behavior: 'smooth' })}>Completar el formulario</HeroChip>
         <HeroChip onClick={() => window.open(canales[0][2], '_blank', 'noopener')}>Escribir por WhatsApp</HeroChip>

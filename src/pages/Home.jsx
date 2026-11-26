@@ -9,9 +9,9 @@ import { VideoLoop, Reels } from '../components/Video'
 import Img from '../components/Img'
 import { Foot } from '../components/Brand'
 import ProductCard from '../components/shop/ProductCard'
-import { Button, Photo, Placeholder, SectionHead } from '../components/ui'
+import { Button, Photo, SectionHead } from '../components/ui'
 import { Waves, Truchet } from '../components/Patterns'
-import { ProjectCard, ProcessSteps, Marquee, CtaBand, Stat } from '../components/blocks'
+import { ProjectCard, Marquee, CtaBand, Stat } from '../components/blocks'
 
 // Huella gigante en blanco: se "pisa" al cargar y gira levemente con el scroll.
 function HeroMark() {
@@ -48,7 +48,7 @@ function Hero() {
         <div data-hero-copy className="grid gap-7">
           <p data-hero-fade className="eyebrow text-negro">{site.tagline} · {site.city}</p>
           <h1 data-hero-title className="display max-w-[10ch]">Diseñamos. Fabricamos. Instalamos.</h1>
-          <p data-hero-fade className="lead max-w-[38ch]">Comunicación visual y espacios comerciales, desde la idea hasta la instalación. Diseño, taller y montaje bajo un mismo techo.</p>
+          <p data-hero-fade className="lead max-w-[38ch]">Comunicación visual y espacios comerciales. Diseño, taller y montaje bajo un mismo techo.</p>
           <div data-hero-fade className="flex flex-wrap gap-3">
             <Button to="/contacto" tone="dark" size="lg">Contanos tu proyecto</Button>
             <Button to="/proyectos" tone="ghost" size="lg">Ver proyectos</Button>
@@ -91,7 +91,7 @@ function Perfiles() {
   return (
     <section className="border-b border-linea bg-blanco py-[clamp(64px,9vw,120px)]">
       <div className="wrap grid gap-10">
-        <SectionHead eyebrow="Empezá por acá" title="¿Qué te trae a gecko?" intro="Elegí lo que más se parece a tu situación y te mostramos lo que hicimos para gente como vos." />
+        <SectionHead eyebrow="Empezá por acá" title="¿Qué te trae a gecko?" />
         <div data-reveal="stagger" className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {profiles.map((p, i) => (
             <button key={p.key} type="button" onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onClick={() => navigate(p.to)}
@@ -102,7 +102,6 @@ function Perfiles() {
               </div>
               <div className="grid gap-2">
                 <b className={`text-[21px] leading-tight ${hover === i ? 'text-naranja' : 'text-hondo'}`}>{p.title}</b>
-                <span className={`text-[17px] ${hover === i ? 'text-humo' : 'text-tinta2'}`}>{p.text}</span>
                 <span className="mt-2 text-[17px] font-extrabold underline decoration-2 underline-offset-4">{p.cta} →</span>
               </div>
             </button>
@@ -128,7 +127,7 @@ function Servicios() {
   return (
     <section className="border-b border-linea bg-papel py-[clamp(64px,9vw,120px)]">
       <div className="wrap grid gap-10">
-        <SectionHead eyebrow="Servicios" title="Tres unidades, un mismo taller." intro="Ordenamos todo lo que hacemos en tres áreas para que encuentres rápido lo que necesitás." />
+        <SectionHead eyebrow="Servicios" title="Tres unidades, un mismo taller." />
         <div data-reveal="stagger" className="grid gap-4 lg:grid-cols-3">
           {services.map((s) => (
             <Link key={s.slug} to={s.path} className="frame group grid bg-blanco transition-transform duration-500 ease-gecko hover:-translate-y-1.5">
@@ -136,9 +135,6 @@ function Servicios() {
               <div className="grid gap-3 p-6">
                 <h3 className="text-[34px] transition-colors group-hover:text-hondo">{s.name}</h3>
                 <p className="text-[18px] text-tinta2">{s.intro}</p>
-                <ul className="grid gap-1 text-[17px] font-bold">
-                  {s.items.map(([t]) => <li key={t} className="flex items-center gap-2"><Foot className="h-3.5 w-3.5 rotate-90 text-naranja" />{t}</li>)}
-                </ul>
                 <span className="mt-2 text-[18px] font-extrabold">Ver {s.name.toLowerCase()} →</span>
               </div>
             </Link>
@@ -180,15 +176,13 @@ function Destacados() {
   )
 }
 
-const maquinas = ['Router CNC', 'Corte láser', 'Impresión de gran formato', 'Impresión 3D', 'Plotter de corte', 'Taller de armado']
-
 function TallerTeaser() {
   const { tallerClips } = usePublic()
   return (
     <section className="relative overflow-hidden bg-negro text-blanco">
       <div className="wrap grid gap-12 py-[clamp(72px,10vw,140px)] lg:grid-cols-2">
         <div className="grid content-start gap-6">
-          <SectionHead dark eyebrow="El taller" title="Todo pasa bajo el mismo techo." intro="Somos la fusión de INOVO Industrial y ERRE Comunicación Visual: más de 10 años de diseño industrial y gráfico (UNLP), con producción propia." />
+          <SectionHead dark eyebrow="El taller" title="Todo pasa bajo el mismo techo." intro="INOVO Industrial + ERRE Comunicación Visual: diseño y producción propia." />
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
             <Stat n={10} prefix="+" label="años de oficio" />
             <Stat n={3} label="unidades de servicio" />
@@ -205,26 +199,7 @@ function TallerTeaser() {
               </figure>
             ))}
           </div>
-          <div data-reveal="stagger" className="flex flex-wrap gap-2">
-            {maquinas.map((m) => <span key={m} className="tag border-[1.5px] border-[#444] !text-[16px]">{m}</span>)}
-          </div>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Proceso() {
-  return (
-    <section className="border-b border-linea bg-blanco py-[clamp(64px,9vw,120px)]">
-      <div className="wrap grid gap-12">
-        <SectionHead eyebrow="Cómo trabajamos" title="De la idea a la instalación, sin pasamanos." />
-        <ProcessSteps steps={[
-          ['Escuchamos', 'Entendemos qué necesitás, dónde va y cuánto querés invertir.'],
-          ['Diseñamos', 'Propuesta, renders y planos de detalle. Validás antes de producir.'],
-          ['Fabricamos', 'Router CNC, láser, impresión y armado en nuestro taller.'],
-          ['Instalamos', 'Montaje en obra, cierre con ficha de conformidad y garantía.'],
-        ]} />
       </div>
     </section>
   )
@@ -236,7 +211,7 @@ function ReelsHome() {
     <section className="bg-negro py-[clamp(64px,9vw,120px)] text-blanco">
       <div className="wrap grid gap-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead dark eyebrow="Reels" title="Mirá cómo trabajamos." intro="Obras, procesos y materiales contados en menos de un minuto." />
+          <SectionHead dark eyebrow="Reels" title="Mirá cómo trabajamos." />
           <Button href="https://instagram.com/gecko.estudio" tone="orange">Seguinos en Instagram</Button>
         </div>
         <Reels reels={reels.slice(0, 4)} />
@@ -252,7 +227,7 @@ function TiendaTeaser() {
     <section className="bg-papel py-[clamp(64px,9vw,120px)]">
       <div className="wrap grid gap-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead eyebrow="Tienda online" title="Los productos de nuestras obras, en la tienda." intro="Cruces LED, corpóreos, vinilos y más: comprá lo estándar y cotizá lo que va a medida." />
+          <SectionHead eyebrow="Tienda online" title="Los productos de nuestras obras, en la tienda." />
           <Button to="/tienda" tone="dark">Ir a la tienda</Button>
         </div>
         <div data-reveal="stagger" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -277,10 +252,9 @@ export default function Home() {
       <Servicios />
       <Destacados />
       <TallerTeaser />
-      <Proceso />
       <ReelsHome />
       <TiendaTeaser />
-      <CtaBand title="¿Tenés un proyecto en mente?" text="Contanos qué necesitás. Te respondemos con una propuesta, plazos y presupuesto." />
+      <CtaBand title="¿Tenés un proyecto en mente?" text="Te respondemos con propuesta, plazos y presupuesto." />
     </div>
   )
 }

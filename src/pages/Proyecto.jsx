@@ -128,8 +128,8 @@ export default function Proyecto() {
           <div className="grid min-w-0 gap-16">
             <div className="grid gap-10 md:grid-cols-3">
               {p.necesidad && <Block n={1} title="La necesidad" text={p.necesidad} />}
-              {p.proceso && <Block n={2} title="El proceso" text={p.proceso} />}
-              {p.resultado && <Block n={3} title="El resultado" text={p.resultado} />}
+              {p.proceso && !p.etapas?.length && <Block n={2} title="El proceso" text={p.proceso} />}
+              {p.resultado && <Block n={p.etapas?.length ? 2 : 3} title="El resultado" text={p.resultado} />}
             </div>
 
             {p.before && p.after && (
@@ -193,7 +193,6 @@ export default function Proyecto() {
                   <div className="grid content-start gap-1">
                     <h3 className="text-[22px]">{m.name}</h3>
                     <p className="text-[16px] text-tinta2">{m.desc}</p>
-                    {m.uses && <p className="text-[14px] font-bold text-hondo">{m.uses}</p>}
                   </div>
                 </article>
               ))}

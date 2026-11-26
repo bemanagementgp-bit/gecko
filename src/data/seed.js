@@ -3,9 +3,10 @@
 //
 // Imágenes: una ruta sin extensión ("/media/p/farmacia-garcia/cover") se resuelve a
 // -640.webp y -1600.webp (ver src/lib/media.js). Las que se suben desde el panel usan la misma convención.
-// TODO gecko: revisar textos y precios. Los precios marcados con placeholder son de ejemplo.
+// TODO gecko: revisar precios.
 
 const P = (slug, name) => `/media/p/${slug}/${name}`
+const T = (n) => `/media/tienda/${n}`
 const PR = (name) => `/media/productos/${name}`
 const M = (name) => `/media/materiales/${name}`
 // Imágenes generadas con IA (Higgsfield) como ejemplo: el sitio las marca como ilustrativas. Reemplazarlas por fotos reales.
@@ -46,18 +47,18 @@ export const products = [
   {
     slug: 'cruz-farmacia-led', name: 'Cruz de farmacia LED', category: 'corporeos', base: 420000, badge: 'Más pedido', featured: 1,
     desc: 'La cruz que indica "farmacia de turno" a una cuadra. Estructura de chapa plegada pintada, módulos LED verdes de alto brillo y secuencias de animación programables.',
-    images: [G('cruz-led-estudio'), PR('cruz-led'), PR('cruz-led-3'), PR('cruz-led-2'), PR('cruz-led-4')],
+    images: [T('cruz-farmacia-led'), PR('cruz-led'), PR('cruz-led-3'), PR('cruz-led-2'), PR('cruz-led-4')],
     options: [
       { name: 'Medida', values: sizes3('60 × 60 cm', '80 × 80 cm', '100 × 100 cm') },
       { name: 'Caras', values: [{ label: 'Simple faz', add: 0 }, { label: 'Doble faz', mult: 1.7 }] },
     ],
     specs: [['Estructura', 'Chapa plegada pintada'], ['Iluminación', 'LED verde de alto brillo'], ['Animación', 'Secuencias programables'], ['Uso', 'Exterior']],
-    materials: ['chapa', 'led'], leadTime: '7 a 10 días hábiles', placeholder: true, published: true,
+    materials: ['chapa', 'led'], leadTime: '7 a 10 días hábiles', published: true,
   },
   {
     slug: 'letras-corporeas-iluminadas', name: 'Letras corpóreas iluminadas', category: 'corporeos', quote: true, featured: 2,
     desc: 'Letras con volumen y luz propia: frente de acrílico, laterales de chapa o ACM y LED interior. Se leen de día y de noche.',
-    images: [G('letras-iluminadas-estudio'), PR('letras-iluminadas'), PR('letras-iluminadas-2'), PR('letras-corporeas-4')],
+    images: [T('letras-corporeas-iluminadas'), PR('letras-iluminadas'), PR('letras-iluminadas-2'), PR('letras-corporeas-4')],
     options: [
       { name: 'Altura de letra', values: [{ label: 'Hasta 30 cm' }, { label: '30 a 60 cm' }, { label: 'Más de 60 cm' }] },
       { name: 'Iluminación', values: [{ label: 'Frontal' }, { label: 'Contorno (halo)' }, { label: 'Frontal + contorno' }] },
@@ -68,7 +69,7 @@ export const products = [
   {
     slug: 'letras-corporeas', name: 'Letras corpóreas', category: 'corporeos', quote: true, featured: 3,
     desc: 'Letras con volumen, sin iluminación, en el material que mejor acompañe la marca: acrílico, PVC, ACM, madera o polifan.',
-    images: [PR('letras-corporeas'), PR('letras-corporeas-3'), PR('letras-corporeas-2')],
+    images: [T('letras-corporeas'), PR('letras-corporeas'), PR('letras-corporeas-3'), PR('letras-corporeas-2')],
     options: [
       { name: 'Material', values: [{ label: 'Acrílico' }, { label: 'PVC' }, { label: 'ACM' }, { label: 'Madera' }, { label: 'Polifan' }] },
       { name: 'Altura de letra', values: [{ label: 'Hasta 30 cm' }, { label: '30 a 60 cm' }, { label: 'Más de 60 cm' }] },
@@ -79,7 +80,7 @@ export const products = [
   {
     slug: 'isologo-corporeo', name: 'Isologo corpóreo de pared', category: 'corporeos', quote: true,
     desc: 'El logo de la marca en volumen, en capas y colores, para recepciones, salas y fachadas.',
-    images: [G('isologo-estudio'), PR('isologo-corporeo'), PR('isologo-corporeo-2')],
+    images: [T('isologo-corporeo'), PR('isologo-corporeo'), PR('isologo-corporeo-2')],
     options: [{ name: 'Ancho', values: [{ label: 'Hasta 1 m' }, { label: '1 a 2 m' }, { label: 'Más de 2 m' }] }],
     specs: [['Construcción', 'Capas superpuestas con separadores'], ['Terminación', 'Pintura o vinilo de color'], ['Uso', 'Interior']],
     materials: ['acrilico', 'pvc', 'madera'], leadTime: 'Según proyecto', published: true,
@@ -87,7 +88,7 @@ export const products = [
   {
     slug: 'luminoso-con-forma', name: 'Luminoso con forma', category: 'corporeos', quote: true,
     desc: 'Carteles luminosos que siguen la silueta del logo o de un objeto, con LED perimetral. Ideales para gastronomía y locales con identidad fuerte.',
-    images: [PR('luminoso-forma')],
+    images: [T('luminoso-con-forma'), PR('luminoso-forma')],
     options: [{ name: 'Tamaño', values: [{ label: 'Hasta 60 cm' }, { label: '60 a 120 cm' }, { label: 'Más de 120 cm' }] }],
     specs: [['Base', 'Madera o acrílico'], ['Iluminación', 'LED perimetral'], ['Uso', 'Interior y exterior cubierto']],
     materials: ['madera', 'acrilico', 'led'], leadTime: 'Según proyecto', published: true,
@@ -95,7 +96,7 @@ export const products = [
   {
     slug: 'panel-perforado', name: 'Fachada en ACM perforado', category: 'fachadas', quote: true, featured: 4,
     desc: 'Piel de fachada en aluminio compuesto perforado con un patrón de puntos a medida. Renueva el frente sin obra húmeda y, con LED detrás, de noche se convierte en cartel.',
-    images: [G('panel-perforado-detalle'), PR('panel-perforado'), PR('panel-perforado-3'), PR('panel-perforado-2')],
+    images: [T('panel-perforado'), PR('panel-perforado'), PR('panel-perforado-3'), PR('panel-perforado-2')],
     options: [
       { name: 'Superficie', values: [{ label: 'Hasta 10 m²' }, { label: '10 a 30 m²' }, { label: 'Más de 30 m²' }] },
       { name: 'Iluminación', values: [{ label: 'Sin luz' }, { label: 'Con LED detrás' }] },
@@ -106,7 +107,7 @@ export const products = [
   {
     slug: 'cartel-de-acceso', name: 'Cartel de acceso', category: 'fachadas', quote: true,
     desc: 'Carteles de ingreso para barrios, clubes, empresas y edificios, con letras corpóreas sobre muro o estructura propia.',
-    images: [PR('cartel-acceso')],
+    images: [T('cartel-de-acceso'), PR('cartel-acceso')],
     options: [{ name: 'Largo', values: [{ label: 'Hasta 2 m' }, { label: '2 a 4 m' }, { label: 'Más de 4 m' }] }],
     specs: [['Letras', 'Corpóreas en ACM o chapa'], ['Fijación', 'Sobre muro existente o estructura'], ['Uso', 'Exterior']],
     materials: ['acm', 'chapa'], leadTime: 'Según proyecto', published: true,
@@ -114,52 +115,52 @@ export const products = [
   {
     slug: 'vinilo-esmerilado', name: 'Vinilo esmerilado para vidrieras', category: 'vinilos', base: 38000, custom: true, featured: 5,
     desc: 'Privacidad con luz: vinilo esmerilado con tramas, degradés o el logo calado. Viste la vidriera con la identidad del local.',
-    images: [G('vinilo-esmerilado-detalle'), PR('vinilo-esmerilado'), PR('vinilo-esmerilado-2'), PR('vinilo-esmerilado-3')],
+    images: [T('vinilo-esmerilado'), PR('vinilo-esmerilado'), PR('vinilo-esmerilado-2'), PR('vinilo-esmerilado-3')],
     options: [
       { name: 'Superficie', values: [{ label: 'Hasta 2 m²', mult: 1 }, { label: 'Hasta 5 m²', mult: 2.3 }, { label: 'Hasta 10 m²', mult: 4.2 }] },
       { name: 'Diseño', values: [{ label: 'Liso', add: 0 }, { label: 'Con trama o logo calado', add: 15000 }] },
       { name: 'Colocación', values: [{ label: 'Sin colocación', add: 0 }, { label: 'Con colocación', mult: 1.35 }] },
     ],
     specs: [['Material', 'Vinilo esmerilado'], ['Corte', 'Plotter de corte'], ['Uso', 'Cara interior o exterior del vidrio']],
-    materials: ['vinilo-esmerilado'], leadTime: '3 a 5 días hábiles', placeholder: true, published: true,
+    materials: ['vinilo-esmerilado'], leadTime: '3 a 5 días hábiles', published: true,
   },
   {
     slug: 'vinilo-impreso-vidriera', name: 'Vinilo impreso para vidrieras', category: 'vinilos', base: 32000, custom: true,
     desc: 'Tu campaña a todo color sobre el vidrio. Impresión de alta resolución con laminado, lista para cambiar cuando cambia la promo.',
-    images: [PR('vinilo-impreso'), PR('vinilo-impreso-3'), PR('vinilo-impreso-2')],
+    images: [T('vinilo-impreso-vidriera'), PR('vinilo-impreso'), PR('vinilo-impreso-3'), PR('vinilo-impreso-2')],
     options: [
       { name: 'Superficie', values: [{ label: 'Hasta 2 m²', mult: 1 }, { label: 'Hasta 5 m²', mult: 2.3 }, { label: 'Hasta 10 m²', mult: 4.2 }] },
       { name: 'Colocación', values: [{ label: 'Sin colocación', add: 0 }, { label: 'Con colocación', mult: 1.35 }] },
     ],
     specs: [['Impresión', 'Full color, alta resolución'], ['Terminación', 'Laminado de protección'], ['Uso', 'Vidrieras y superficies lisas']],
-    materials: ['vinilo-impreso'], leadTime: '3 a 5 días hábiles', placeholder: true, published: true,
+    materials: ['vinilo-impreso'], leadTime: '3 a 5 días hábiles', published: true,
   },
   {
     slug: 'vinilo-de-corte', name: 'Vinilo de corte', category: 'vinilos', base: 22000, custom: true,
     desc: 'Letras, logos y señalética en vinilo de corte, listos para aplicar con transfer.',
-    images: [PR('vinilo-corte'), PR('vinilo-corte-2')],
+    images: [T('vinilo-de-corte'), PR('vinilo-corte'), PR('vinilo-corte-2')],
     options: [
       { name: 'Tamaño', values: [{ label: 'Hasta 0,5 m²', mult: 1 }, { label: 'Hasta 1 m²', mult: 1.8 }, { label: 'Hasta 2 m²', mult: 3.2 }] },
       { name: 'Color', values: [{ label: 'Blanco', add: 0 }, { label: 'Negro', add: 0 }, { label: 'Esmerilado', add: 6000 }] },
     ],
     specs: [['Material', 'Vinilo de corte de alta duración'], ['Incluye', 'Transfer para aplicar']],
-    materials: ['vinilo-corte'], leadTime: '2 a 4 días hábiles', placeholder: true, published: true,
+    materials: ['vinilo-corte'], leadTime: '2 a 4 días hábiles', published: true,
   },
   {
     slug: 'stickers-troquelados', name: 'Stickers troquelados', category: 'vinilos', base: 18000, custom: true,
     desc: 'Stickers con la forma de tu diseño, impresos y troquelados uno por uno en el plotter.',
-    images: [PR('stickers'), PR('stickers-2'), PR('stickers-3')],
+    images: [T('stickers-troquelados'), PR('stickers'), PR('stickers-2'), PR('stickers-3')],
     options: [
       { name: 'Medida', values: [{ label: '5 × 5 cm', mult: 1 }, { label: '7 × 7 cm', mult: 1.5 }, { label: '10 × 10 cm', mult: 2.2 }] },
       { name: 'Cantidad', values: [{ label: '50 u.', mult: 1, units: 50 }, { label: '100 u.', mult: 1.7, units: 100 }, { label: '250 u.', mult: 3.6, units: 250 }] },
     ],
     specs: [['Material', 'Vinilo blanco autoadhesivo'], ['Corte', 'Troquelado digital a la forma']],
-    materials: ['vinilo-impreso'], leadTime: '3 a 5 días hábiles', placeholder: true, published: true,
+    materials: ['vinilo-impreso'], leadTime: '3 a 5 días hábiles', published: true,
   },
   {
     slug: 'ploteo-vehicular', name: 'Ploteo vehicular', category: 'vehicular', quote: true,
     desc: 'La flota como medio de comunicación: ploteos parciales o integrales en vinilo impreso o de corte, para utilitarios, vans y trailers.',
-    images: [PR('ploteo'), PR('ploteo-2'), PR('ploteo-3')],
+    images: [T('ploteo-vehicular'), PR('ploteo'), PR('ploteo-2'), PR('ploteo-3')],
     options: [
       { name: 'Cobertura', values: [{ label: 'Parcial' }, { label: 'Integral' }] },
       { name: 'Vehículo', values: [{ label: 'Auto' }, { label: 'Utilitario / van' }, { label: 'Trailer / food truck' }] },
@@ -170,37 +171,37 @@ export const products = [
   {
     slug: 'letras-polifan', name: 'Letras de polifan', category: 'cortes', base: 9000, custom: true,
     desc: 'Letras y formas de gran tamaño cortadas con hilo caliente. Livianas, para eventos, vidrieras y escenografía.',
-    images: [PR('polifan'), PR('polifan-2'), PR('polifan-3')],
+    images: [T('letras-polifan'), PR('polifan'), PR('polifan-2'), PR('polifan-3')],
     options: [
       { name: 'Altura', values: [{ label: '20 cm', mult: 1 }, { label: '40 cm', mult: 1.8 }, { label: '60 cm', mult: 2.6 }] },
       { name: 'Espesor', values: [{ label: '5 cm', add: 0 }, { label: '10 cm', mult: 1.4 }] },
       { name: 'Terminación', values: [{ label: 'Natural', add: 0 }, { label: 'Pintada', mult: 1.5 }] },
     ],
     specs: [['Precio', 'Por letra'], ['Material', 'Polifan de alta densidad'], ['Corte', 'Hilo caliente']],
-    materials: ['polifan'], leadTime: '3 a 5 días hábiles', placeholder: true, published: true,
+    materials: ['polifan'], leadTime: '3 a 5 días hábiles', published: true,
   },
   {
     slug: 'acrilico-a-medida', name: 'Acrílico cortado a medida', category: 'cortes', base: 15000,
     desc: 'Placas y piezas de acrílico cortadas con router CNC o láser según tu archivo.',
-    images: [PR('acrilico-cnc'), PR('acrilico-cnc-2')],
+    images: [T('acrilico-a-medida'), PR('acrilico-cnc'), PR('acrilico-cnc-2')],
     options: [
       { name: 'Medida', values: [{ label: '30 × 30 cm', mult: 1 }, { label: '50 × 50 cm', mult: 2.4 }, { label: '60 × 90 cm', mult: 4.8 }] },
       { name: 'Espesor', values: [{ label: '3 mm', mult: 1 }, { label: '5 mm', mult: 1.5 }] },
       { name: 'Color', values: [{ label: 'Cristal', add: 0 }, { label: 'Blanco', add: 0 }, { label: 'Negro', add: 0 }, { label: 'Naranja', add: 1500 }] },
     ],
     specs: [['Corte', 'Router CNC o láser'], ['Archivo', 'Vectorial (AI, SVG, DXF, PDF)']],
-    materials: ['acrilico'], leadTime: '2 a 4 días hábiles', placeholder: true, published: true,
+    materials: ['acrilico'], leadTime: '2 a 4 días hábiles', published: true,
   },
   {
     slug: 'impresion-uv-rigidos', name: 'Cartel impreso en rígido', category: 'cortes', base: 26000, custom: true,
     desc: 'Tu diseño impreso con tinta UV directo sobre PVC, ACM o acrílico. Colores intensos y resistentes.',
-    images: [PR('impresion-uv')],
+    images: [T('impresion-uv-rigidos'), PR('impresion-uv')],
     options: [
       { name: 'Medida', values: [{ label: '50 × 70 cm', mult: 1 }, { label: '70 × 100 cm', mult: 1.8 }, { label: '100 × 150 cm', mult: 3.4 }] },
       { name: 'Soporte', values: [{ label: 'PVC 3 mm', add: 0 }, { label: 'ACM 3 mm', mult: 1.5 }, { label: 'Acrílico 3 mm', mult: 1.7 }] },
     ],
     specs: [['Impresión', 'UV directa full color'], ['Uso', 'Interior y exterior']],
-    materials: ['pvc', 'acm', 'acrilico'], leadTime: '3 a 5 días hábiles', placeholder: true, published: true,
+    materials: ['pvc', 'acm', 'acrilico'], leadTime: '3 a 5 días hábiles', published: true,
   },
 ]
 

@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import { gsap } from '../../lib/gsap'
 import { imgSrc, isGenerated } from '../../lib/media'
 import Img from '../Img'
-import { Placeholder } from '../ui'
 import { PatternFill } from '../Patterns'
 
 // Galería con miniaturas, cambio con fundido y zoom que sigue al cursor.
@@ -32,7 +31,6 @@ export default function Gallery({ product, variant = 0 }) {
             {s ? <img src={imgSrc(s, 1600)} alt={product.name} className="h-full w-full object-cover" /> : <PatternFill variant={variant} className="absolute inset-0" />}
           </div>
         </div>
-        <Placeholder show={product.placeholder} />
         {isGenerated(s) && <span className="absolute bottom-3 left-3 bg-blanco/85 px-2 pb-0.5 text-[13px] font-bold text-tinta2">Imagen ilustrativa</span>}
         {slides.length > 1 && <span className="absolute bottom-3 right-3 bg-negro px-2 pb-0.5 text-[14px] font-bold tabular-nums text-blanco">{idx + 1} / {slides.length}</span>}
       </div>

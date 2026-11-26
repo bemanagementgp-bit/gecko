@@ -8,7 +8,7 @@ import { usePublic } from '../lib/content'
 import { faqs } from '../data/faqs'
 import { Foot } from '../components/Brand'
 import ProductCard from '../components/shop/ProductCard'
-import { Button, Photo, Placeholder, SectionHead } from '../components/ui'
+import { Button, Photo, SectionHead } from '../components/ui'
 import { Waves, Truchet } from '../components/Patterns'
 import { ProjectCard, ProcessSteps, CtaBand, Faq } from '../components/blocks'
 import PageHero, { HeroChip } from '../components/PageHero'
@@ -58,7 +58,7 @@ export default function Servicio({ slug }) {
 
       <section className="bg-blanco py-[clamp(64px,9vw,120px)]">
         <div className="wrap grid gap-10">
-          <SectionHead eyebrow="Qué hacemos" title={`Todo lo de ${s.name.toLowerCase()}, en un solo lugar.`} intro={`Pensado para ${s.audience.toLowerCase()}.`} />
+          <SectionHead eyebrow="Qué hacemos" title={`Todo lo de ${s.name.toLowerCase()}, en un solo lugar.`} />
           <div data-items className="grid gap-3.5 sm:grid-cols-2">
             {s.items.map(([t, d], i) => (
               <div key={t} data-item className="frame grid grid-cols-[auto_1fr] items-start gap-4 bg-papel p-6">
@@ -95,7 +95,7 @@ export default function Servicio({ slug }) {
         <section className="bg-papel py-[clamp(64px,9vw,120px)]">
           <div className="wrap grid gap-10">
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHead eyebrow="Tienda" title="Pedilo online." intro="Productos estándar con precio a la vista. Subís tu archivo y lo producimos." />
+              <SectionHead eyebrow="Tienda" title="Pedilo online." />
               <Button to="/tienda">Ver la tienda</Button>
             </div>
             <div data-reveal="stagger" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -107,7 +107,7 @@ export default function Servicio({ slug }) {
 
       <section className="bg-blanco py-[clamp(64px,9vw,120px)]">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-          <SectionHead eyebrow="Preguntas frecuentes" title="Lo que más nos consultan." intro={`¿Otra duda? Escribinos por WhatsApp o a ${site.email}.`} />
+          <SectionHead eyebrow="Preguntas frecuentes" title="Lo que más nos consultan." intro="¿Otra duda? Escribinos por WhatsApp." />
           <Faq items={faqs.general} />
         </div>
       </section>

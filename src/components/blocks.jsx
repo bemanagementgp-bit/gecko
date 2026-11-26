@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { serviceBySlug } from '../data/services'
 import { Foot } from './Brand'
-import { Button, Photo, Placeholder } from './ui'
+import { Button, Photo } from './ui'
 import { Waves } from './Patterns'
 import { imgSrc } from '../lib/media'
 
@@ -14,7 +14,6 @@ export function ProjectCard({ p, i = 0, size = 'md' }) {
       <div className="frame relative overflow-hidden bg-negro [--chaflan:18px] transition-[clip-path] duration-500 ease-gecko group-hover:[--chaflan:44px] group-focus-visible:[--chaflan:44px]">
         <Photo src={p.cover} alt={p.title} variant={i} frame={false} ratio={size === 'lg' ? 'aspect-[16/10]' : 'aspect-[4/3]'}
           className="transition-transform duration-700 ease-gecko group-hover:scale-[1.06]" />
-        <Placeholder show={p.placeholder} />
         <span className="absolute bottom-3 right-3 grid h-11 w-11 translate-y-3 place-items-center rounded-full bg-naranja text-negro opacity-0 transition-all duration-500 ease-gecko group-hover:translate-y-0 group-hover:opacity-100">
           <Foot className="h-5 w-5 rotate-90" />
         </span>
@@ -74,7 +73,6 @@ export function BeforeAfter({ before, after, label = 'Comparar antes y después'
       </div>
       <span className="pointer-events-none absolute bottom-3 left-3 bg-negro px-2 text-[13px] font-extrabold uppercase tracking-widest text-blanco">Antes</span>
       <span className="pointer-events-none absolute bottom-3 right-3 bg-naranja px-2 text-[13px] font-extrabold uppercase tracking-widest">Después</span>
-      <Placeholder show={placeholder} />
       <input type="range" min="0" max="100" value={pos} onChange={(e) => setPos(+e.target.value)} aria-label={label} className="absolute inset-0 m-0 h-full w-full cursor-ew-resize opacity-0" />
     </div>
   )

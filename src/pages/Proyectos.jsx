@@ -57,7 +57,7 @@ export default function Proyectos() {
       <title>Proyectos · gecko</title>
       <meta name="description" content="Fachadas, cartelería, stands, exhibidores y producción gráfica realizados por gecko." />
       <PageHero eyebrow="Proyectos" title="Cada proyecto, una huella en la ciudad."
-        lead="Casos reales contados de punta a punta: qué necesitaba el cliente, cómo lo resolvimos y con qué productos."
+        lead="Casos reales: qué necesitaba el cliente, cómo lo resolvimos y con qué productos."
         media={{ type: 'mosaic', images: projects.flatMap((p) => [p.cover, ...(p.gallery || []).slice(0, 2)]).filter(Boolean).slice(0, 24) }}
         stats={[[projects.length, 'Obras'], [rubros.length, 'Rubros'], [3, 'Unidades'], [new Set(projects.flatMap((p) => p.products || [])).size, 'Productos en la tienda']]}>
         <HeroChip solid to="/contacto">Contanos tu proyecto</HeroChip>

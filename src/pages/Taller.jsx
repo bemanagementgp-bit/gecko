@@ -3,7 +3,7 @@ import { gsap, useGSAP } from '../lib/gsap'
 import { useReveal } from '../lib/motion'
 import { ISO } from '../brand/paths'
 import { Foot } from '../components/Brand'
-import { Photo, Placeholder, SectionHead } from '../components/ui'
+import { Photo, SectionHead } from '../components/ui'
 import { Truchet, Waves } from '../components/Patterns'
 import { CtaBand, Stat } from '../components/blocks'
 import { usePublic } from '../lib/content'
@@ -70,7 +70,7 @@ export default function Taller() {
       <meta name="description" content="gecko nace de la fusión de INOVO Industrial y ERRE Comunicación Visual. Diseño industrial y gráfico con taller propio en La Plata." />
 
       <PageHero eyebrow="El taller y el equipo" title="Dos marcas, una sola huella."
-        lead="Somos la fusión de INOVO Industrial y ERRE Comunicación Visual. Diseñadores industriales y gráficos de la UNLP que decidimos unir el estudio y el taller."
+        lead="La fusión de INOVO Industrial y ERRE Comunicación Visual: el estudio y el taller, juntos."
         media={{ type: 'video', src: '/media/taller/cnc' }}
         stats={[[10, 'Años de oficio', '+'], [2, 'Marcas fusionadas'], [3, 'Unidades de servicio'], [100, 'Producción in-house', '%']]}>
         <HeroChip solid to="/contacto">Coordinar una visita</HeroChip>
@@ -79,7 +79,7 @@ export default function Taller() {
 
       <section className="bg-blanco py-[clamp(64px,9vw,120px)]">
         <div className="wrap grid gap-10">
-          <SectionHead eyebrow="Nuestra historia" title="Más de diez años en paralelo. Ahora, juntos." intro="Durante una década crecimos por separado: uno desde la fabricación y el diseño industrial, el otro desde la gráfica y la comunicación visual. gecko junta las dos cosas para acompañar cada proyecto desde la idea hasta la instalación." />
+          <SectionHead eyebrow="Nuestra historia" title="Más de diez años en paralelo. Ahora, juntos." intro="Uno desde la fabricación, el otro desde la gráfica. gecko junta las dos cosas, de la idea a la instalación." />
           <Historia />
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             <Stat n={10} prefix="+" label="años de oficio" />
@@ -92,7 +92,7 @@ export default function Taller() {
 
       <section className="bg-negro py-[clamp(64px,9vw,120px)] text-blanco">
         <div className="wrap grid gap-10">
-          <SectionHead dark eyebrow="Equipamiento" title="Las máquinas son la prueba, no el producto." intro="Tener el taller propio nos deja controlar calidad, plazos y costos en cada pieza." />
+          <SectionHead dark eyebrow="Equipamiento" title="Las máquinas son la prueba, no el producto." />
           <div data-reveal="stagger" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {maquinas.map(([t, d], i) => (
               <div key={t} className="frame group relative grid min-h-[200px] content-end overflow-hidden bg-carbon p-6">

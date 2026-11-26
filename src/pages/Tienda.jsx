@@ -80,7 +80,7 @@ export default function Tienda() {
       <meta name="description" content="Stickers, vinilos, señalética, acrílico y MDF cortado a medida y exhibidores. Comprá online y retirá en el taller o recibilo en tu casa." />
 
       <PageHero eyebrow="Tienda online" title="Pedilo online, lo hacemos en el taller."
-        lead="Los mismos productos que ves en nuestras obras: estándar con precio a la vista y piezas a medida para cotizar."
+        lead="Lo mismo que ves en nuestras obras: con precio a la vista o a medida."
         media={{ type: 'stack', products: [...products].sort((a, b) => (a.featured || 99) - (b.featured || 99)) }}
         stats={[[products.length, 'Productos'], [products.filter((p) => !isQuote(p)).length, 'Con precio online'], [products.filter(isQuote).length, 'A medida'], [projects.filter((x) => x.products?.length).length, 'Obras con estos productos']]}>
         {categories.map((c) => (
@@ -161,7 +161,7 @@ export default function Tienda() {
       <section className="bg-papel py-[clamp(56px,8vw,110px)]">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <div className="grid content-start gap-6">
-            <SectionHead eyebrow="Compras" title="Cómo funciona la tienda." intro="¿Necesitás algo que no está? Lo cotizamos a medida." />
+            <SectionHead eyebrow="Compras" title="Cómo funciona la tienda." />
             <div data-reveal><Button to="/contacto" tone="dark">Pedir cotización a medida</Button></div>
           </div>
           <Faq items={faqs.tienda} />

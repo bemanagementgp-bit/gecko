@@ -5,7 +5,6 @@ import { useContent } from '../../lib/content'
 import { priceFor, optionsLabel, isQuote } from '../../lib/catalog'
 import { Foot } from '../Brand'
 import Img from '../Img'
-import { Placeholder } from '../ui'
 import { PatternFill } from '../Patterns'
 
 export function Badge({ children, tone = 'orange' }) {
@@ -31,7 +30,6 @@ export default function ProductCard({ p, i = 0 }) {
       <div className="frame relative aspect-square overflow-hidden bg-papel [--chaflan:18px] transition-[clip-path] duration-500 ease-gecko group-hover:[--chaflan:40px]">
         {a ? <Img src={a} alt={p.name} sizes="(min-width: 1024px) 25vw, 50vw" className="absolute inset-0 h-full w-full object-cover" /> : <PatternFill variant={i} className="absolute inset-0" />}
         {b && <Img src={b} alt="" sizes="(min-width: 1024px) 25vw, 50vw" className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />}
-        <Placeholder show={p.placeholder} className="!left-auto !right-2.5" />
         <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {p.badge && <Badge>{p.badge}</Badge>}
           {p.custom && <Badge tone="dark">Personalizable</Badge>}
@@ -50,7 +48,7 @@ export default function ProductCard({ p, i = 0 }) {
       <div className="grid gap-0.5">
         <span className="text-[14px] font-bold uppercase tracking-wider text-tinta2">{categories.find((c) => c.slug === p.category)?.name}</span>
         <b className="text-[23px] leading-tight transition-colors group-hover:text-hondo">{p.name}</b>
-        <span className="text-[18px] font-bold">{quote ? 'A cotizar' : `Desde ${money(from)}`}{p.leadTime && !quote && <span className="font-medium text-tinta2"> · {p.leadTime}</span>}</span>
+        <span className="text-[18px] font-bold">{quote ? 'A cotizar' : `Desde ${money(from)}`}</span>
         {usedIn > 0 && <span className="flex items-center gap-1.5 text-[15px] font-bold text-hondo"><Foot className="h-3.5 w-3.5" />Usado en {usedIn} {usedIn === 1 ? 'obra' : 'obras'}</span>}
       </div>
     </Link>
