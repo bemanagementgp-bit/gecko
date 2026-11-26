@@ -5,7 +5,7 @@ import { useReveal } from '../lib/motion'
 import { site, money } from '../config'
 import { services, profiles } from '../data/services'
 import { usePublic } from '../lib/content'
-import { VideoLoop, Reels } from '../components/Video'
+import { VideoLoop } from '../components/Video'
 import Img from '../components/Img'
 import { Foot } from '../components/Brand'
 import ProductCard from '../components/shop/ProductCard'
@@ -147,7 +147,7 @@ function Servicios() {
 
 function Destacados() {
   const { projects } = usePublic()
-  const list = [...projects].sort((a, b) => (a.featured || 99) - (b.featured || 99)).slice(0, 7)
+  const list = [...projects].sort((a, b) => (a.featured || 99) - (b.featured || 99)).slice(0, 4)
   const [first, ...rest] = list
   return (
     <section className="bg-blanco py-[clamp(64px,9vw,120px)]">
@@ -161,9 +161,6 @@ function Destacados() {
             <ProjectCard p={first} size="lg" />
             <div className="grid gap-4 pb-12">
               <p className="lead">{first.summary}</p>
-              {first.products?.length > 0 && (
-                <p className="flex items-center gap-2 text-[17px] font-bold text-hondo"><Foot className="h-5 w-5" />{first.products.length} productos de esta obra disponibles en la tienda</p>
-              )}
               <div><Button to={`/proyectos/${first.slug}`} tone="dark">Ver la obra completa</Button></div>
             </div>
           </div>
@@ -205,21 +202,6 @@ function TallerTeaser() {
   )
 }
 
-function ReelsHome() {
-  const { reels } = usePublic()
-  return (
-    <section className="bg-negro py-[clamp(64px,9vw,120px)] text-blanco">
-      <div className="wrap grid gap-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead dark eyebrow="Reels" title="Mirá cómo trabajamos." />
-          <Button href="https://instagram.com/gecko.estudio" tone="orange">Seguinos en Instagram</Button>
-        </div>
-        <Reels reels={reels.slice(0, 4)} />
-      </div>
-    </section>
-  )
-}
-
 function TiendaTeaser() {
   const { products } = usePublic()
   const list = products.filter((p) => p.featured).sort((a, b) => a.featured - b.featured).slice(0, 4)
@@ -252,7 +234,6 @@ export default function Home() {
       <Servicios />
       <Destacados />
       <TallerTeaser />
-      <ReelsHome />
       <TiendaTeaser />
       <CtaBand title="¿Tenés un proyecto en mente?" text="Te respondemos con propuesta, plazos y presupuesto." />
     </div>

@@ -5,7 +5,7 @@ import { ISO } from '../brand/paths'
 import { Foot } from '../components/Brand'
 import { Photo, SectionHead } from '../components/ui'
 import { Truchet, Waves } from '../components/Patterns'
-import { CtaBand, Stat } from '../components/blocks'
+import { CtaBand } from '../components/blocks'
 import { usePublic } from '../lib/content'
 import { VideoLoop, Reels } from '../components/Video'
 import Img from '../components/Img'
@@ -81,12 +81,6 @@ export default function Taller() {
         <div className="wrap grid gap-10">
           <SectionHead eyebrow="Nuestra historia" title="Más de diez años en paralelo. Ahora, juntos." intro="Uno desde la fabricación, el otro desde la gráfica. gecko junta las dos cosas, de la idea a la instalación." />
           <Historia />
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            <Stat n={10} prefix="+" label="años de oficio" />
-            <Stat n={2} label="marcas fusionadas" />
-            <Stat n={3} label="unidades de servicio" />
-            <Stat n={100} suffix="%" label="producción in-house" />
-          </div>
         </div>
       </section>
 
@@ -94,12 +88,11 @@ export default function Taller() {
         <div className="wrap grid gap-10">
           <SectionHead dark eyebrow="Equipamiento" title="Las máquinas son la prueba, no el producto." />
           <div data-reveal="stagger" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {maquinas.map(([t, d], i) => (
-              <div key={t} className="frame group relative grid min-h-[200px] content-end overflow-hidden bg-carbon p-6">
+            {maquinas.map(([t], i) => (
+              <div key={t} className="frame group relative grid min-h-[150px] content-end overflow-hidden bg-carbon p-6">
                 <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-30"><Truchet combo="negro" size={20} /></div>
                 <span className="absolute right-5 top-4 text-[48px] font-black text-[#3a3a3a]">0{i + 1}</span>
                 <h3 className="relative text-[30px]">{t}</h3>
-                <p className="relative text-[18px] text-humo">{d}</p>
               </div>
             ))}
           </div>
@@ -118,7 +111,7 @@ export default function Taller() {
         <div className="wrap grid gap-10">
           <SectionHead eyebrow="El equipo" title="Las personas detrás de cada pieza." />
           <div data-reveal="stagger" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {equipo.map(([n, r, d, foto]) => (
+            {equipo.map(([n, r, , foto]) => (
               <article key={n} className="group grid content-start gap-4">
                 <div className="frame relative aspect-[4/5] overflow-hidden bg-papel [--chaflan:18px] transition-[clip-path] duration-500 ease-gecko group-hover:[--chaflan:40px]">
                   <Img src={foto} alt={`${n}, ${r.toLowerCase()} en gecko`} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -127,7 +120,6 @@ export default function Taller() {
                 <div className="grid gap-1 border-t-2 border-negro pt-3">
                   <b className="text-[30px] leading-tight">{n}</b>
                   <span className="text-[17px] font-bold text-hondo">{r}</span>
-                  <p className="text-[17px] text-tinta2">{d}</p>
                 </div>
               </article>
             ))}
@@ -139,11 +131,9 @@ export default function Taller() {
         <div className="wrap grid gap-12 lg:grid-cols-2">
           <div className="grid content-start gap-6">
             <SectionHead eyebrow="Por qué un gecko" title="Se adapta, se adhiere, deja huella." />
-            <p data-reveal className="text-[20px] text-tinta2">El gecko se adapta a cualquier terreno, como nosotros a cada proyecto. Se adhiere a cualquier superficie, como los vinilos que producimos. Y deja su huella: la que queremos dejar en la ciudad con cada trabajo.</p>
+            <p data-reveal className="text-[20px] text-tinta2">Como el gecko: nos adaptamos a cada proyecto y dejamos huella en la ciudad.</p>
           </div>
           <div className="grid content-start gap-8">
-            <div data-reveal className="grid gap-2"><p className="eyebrow text-hondo">Misión</p><p className="text-[24px] font-bold leading-snug">Brindar soluciones creativas, innovadoras y adaptables que potencien la comunicación visual de nuestros clientes.</p></div>
-            <div data-reveal className="grid gap-2"><p className="eyebrow text-hondo">Visión</p><p className="text-[24px] font-bold leading-snug">Ser un referente en diseño de calidad y soluciones gráficas, arquigráficas y visuales para profesionales, emprendedores, comercios y grandes marcas.</p></div>
             <div data-reveal="stagger" className="flex flex-wrap gap-2">
               {valores.map((v, i) => <span key={v} className="flex items-center gap-2 rounded-full bg-negro px-4 pb-2 pt-1 text-[19px] font-extrabold text-blanco"><Foot className="h-4 w-4 text-naranja" style={{ rotate: `${i * 40}deg` }} />{v}</span>)}
             </div>
@@ -158,7 +148,7 @@ export default function Taller() {
         </div>
       </section>
 
-      <CtaBand title="Vení a conocer el taller." text="Coordinamos una visita para que veas cómo trabajamos y charlemos tu proyecto." cta="Coordinar una visita" />
+      <CtaBand title="Vení a conocer el taller." text="Coordinamos una visita y charlamos tu proyecto." cta="Coordinar una visita" />
     </div>
   )
 }

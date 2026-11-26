@@ -5,12 +5,11 @@ import { useReveal } from '../lib/motion'
 import { site, money } from '../config'
 import { serviceBySlug } from '../data/services'
 import { usePublic } from '../lib/content'
-import { faqs } from '../data/faqs'
 import { Foot } from '../components/Brand'
 import ProductCard from '../components/shop/ProductCard'
 import { Button, Photo, SectionHead } from '../components/ui'
 import { Waves, Truchet } from '../components/Patterns'
-import { ProjectCard, ProcessSteps, CtaBand, Faq } from '../components/blocks'
+import { ProjectCard, ProcessSteps, CtaBand } from '../components/blocks'
 import PageHero, { HeroChip } from '../components/PageHero'
 
 // Fondo del encabezado según el pattern asignado a cada unidad.
@@ -60,10 +59,10 @@ export default function Servicio({ slug }) {
         <div className="wrap grid gap-10">
           <SectionHead eyebrow="Qué hacemos" title={`Todo lo de ${s.name.toLowerCase()}, en un solo lugar.`} />
           <div data-items className="grid gap-3.5 sm:grid-cols-2">
-            {s.items.map(([t, d], i) => (
-              <div key={t} data-item className="frame grid grid-cols-[auto_1fr] items-start gap-4 bg-papel p-6">
+            {s.items.map(([t], i) => (
+              <div key={t} data-item className="frame grid grid-cols-[auto_1fr] items-center gap-4 bg-papel p-5">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-negro text-naranja"><Foot className="h-7 w-7" style={{ rotate: `${45 + i * 30}deg` }} /></span>
-                <div className="grid gap-1"><h3 className="text-[30px]">{t}</h3><p className="text-[18px] text-tinta2">{d}</p></div>
+                <h3 className="self-center text-[28px]">{t}</h3>
               </div>
             ))}
           </div>
@@ -104,13 +103,6 @@ export default function Servicio({ slug }) {
           </div>
         </section>
       )}
-
-      <section className="bg-blanco py-[clamp(64px,9vw,120px)]">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-          <SectionHead eyebrow="Preguntas frecuentes" title="Lo que más nos consultan." intro="¿Otra duda? Escribinos por WhatsApp." />
-          <Faq items={faqs.general} />
-        </div>
-      </section>
 
       <CtaBand title={s.landing ? 'Hagamos tu proyecto realidad.' : 'Mandanos tu archivo.'} to={s.landing || '/contacto'} cta={s.landing ? 'Contanos tu proyecto' : 'Pedí tu cotización'} />
     </div>
