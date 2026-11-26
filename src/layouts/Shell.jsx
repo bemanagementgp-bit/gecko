@@ -26,6 +26,22 @@ function useLenis() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh())
     return () => { gsap.ticker.remove(tick); lenis.destroy(); delete window.__lenis }
   }, [])
+
+  // Cuando cambia el alto de la página (fotos que terminan de cargar, contenido que llega de la base,
+  // acordeones) se recalculan las posiciones de los ScrollTrigger. Sin esto, las secciones fijadas
+  // (p. ej. "Del diseño a la obra") arrancaban antes de llegar a ellas.
+  useEffect(() => {
+    let last = 0
+    let t
+    const ro = new ResizeObserver(() => {
+      const h = document.body.scrollHeight
+      if (Math.abs(h - last) < 2) return
+      clearTimeout(t)
+      t = setTimeout(() => { ScrollTrigger.refresh(); last = document.body.scrollHeight }, 250)
+    })
+    ro.observe(document.body)
+    return () => { ro.disconnect(); clearTimeout(t) }
+  }, [])
 }
 
 // Al cambiar de página: vuelve arriba, una cortina naranja con el isotipo se retira y se mide la visita.
