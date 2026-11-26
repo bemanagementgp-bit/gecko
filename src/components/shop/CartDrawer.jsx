@@ -82,7 +82,7 @@ export default function CartDrawer() {
                     {i.file && <span className="truncate text-[14px] font-bold">Archivo: {i.file}</span>}
                     <div className="mt-1 flex items-center justify-between">
                       <QtyStepper size="sm" value={i.qty} onChange={(q) => cart.setQty(i.key, q)} label={`Cantidad de ${i.name}`} />
-                      <button type="button" onClick={() => cart.remove(i.key)} className="text-[15px] font-bold text-tinta2 underline underline-offset-4 hover:text-hondo">Quitar</button>
+                      <button type="button" onClick={() => cart.remove(i.key)} className="-my-3 py-3 text-[15px] font-bold text-tinta2 underline underline-offset-4 hover:text-hondo">Quitar</button>
                     </div>
                   </div>
                 </li>
@@ -100,8 +100,8 @@ export default function CartDrawer() {
                 Enviar pedido por WhatsApp
               </button>
               <div className="flex items-center justify-between text-[16px] font-bold">
-                <Link to="/tienda/carrito" onClick={cart.close} className="underline underline-offset-4 hover:text-hondo">Agregar datos de entrega</Link>
-                <button type="button" onClick={cart.close} className="underline underline-offset-4 hover:text-hondo">Seguir comprando</button>
+                <Link to="/tienda/carrito" onClick={cart.close} className="-my-3 py-3 underline underline-offset-4 hover:text-hondo">Agregar datos de entrega</Link>
+                <button type="button" onClick={cart.close} className="-my-3 py-3 underline underline-offset-4 hover:text-hondo">Seguir comprando</button>
               </div>
             </div>
           </>

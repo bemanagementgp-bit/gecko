@@ -163,6 +163,6 @@ export default function PageHero({ eyebrow, title, lead, media, stats = [], chil
 
 // Chip de acción del hero (filtros, atajos).
 export function HeroChip({ to, onClick, children, solid }) {
-  const cls = `rounded-full border-[1.5px] px-4 pb-2 pt-1 text-[17px] font-extrabold transition-colors ${solid ? 'border-naranja bg-naranja text-negro hover:bg-[#ff6a33]' : 'border-white/30 hover:border-naranja hover:text-naranja'}`
+  const cls = `inline-flex min-h-11 items-center rounded-full border-[1.5px] px-4 pb-1 text-[17px] font-extrabold transition-colors ${solid ? 'border-naranja bg-naranja text-negro hover:bg-[#ff6a33]' : 'border-white/30 hover:border-naranja hover:text-naranja'}`
   return to ? <Link to={to} className={cls}>{children}</Link> : <button type="button" onClick={onClick} className={cls}>{children}</button>
 }

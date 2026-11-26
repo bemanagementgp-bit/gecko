@@ -70,7 +70,7 @@ export default function Carrito() {
                         {i.file && <span className="truncate text-[15px] font-bold">Archivo: {i.file}</span>}
                         <div className="mt-2 flex flex-wrap items-center gap-4">
                           <QtyStepper value={i.qty} onChange={(q) => cart.setQty(i.key, q)} size="sm" label={`Cantidad de ${i.name}`} />
-                          <button type="button" onClick={(e) => remove(i.key, e.currentTarget.closest('li'))} className="text-[16px] font-bold text-tinta2 underline underline-offset-4 hover:text-hondo">Quitar</button>
+                          <button type="button" onClick={(e) => remove(i.key, e.currentTarget.closest('li'))} className="-my-3 py-3 text-[16px] font-bold text-tinta2 underline underline-offset-4 hover:text-hondo">Quitar</button>
                         </div>
                       </div>
                       <span className="col-start-2 text-[22px] font-black tabular-nums sm:col-start-auto">{money(i.price * i.qty)}</span>

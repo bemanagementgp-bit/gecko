@@ -85,13 +85,13 @@ function List({ type }) {
           const i = c[type].indexOf(x)
           const pub = x.published !== false
           return (
-            <li key={x.slug} className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-4 rounded-xl border-[1.5px] border-linea bg-blanco p-3">
+            <li key={x.slug} className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 sm:grid-cols-[64px_minmax(0,1fr)_auto] rounded-xl border-[1.5px] border-linea bg-blanco p-3">
               <Link to={`/panel/${type}/${x.slug}`} className="block aspect-square overflow-hidden rounded-lg bg-papel">{T.thumb(x) && <img src={imgSrc(T.thumb(x), 640)} alt="" className="h-full w-full object-cover" />}</Link>
               <Link to={`/panel/${type}/${x.slug}`} className="grid min-w-0">
-                <b className="truncate text-[21px] leading-tight hover:text-hondo">{x[T.title] || '(sin nombre)'}</b>
+                <b className="line-clamp-2 text-[21px] leading-tight hover:text-hondo sm:truncate">{x[T.title] || '(sin nombre)'}</b>
                 <span className="truncate text-[15px] text-tinta2">{T.sub(x)}</span>
               </Link>
-              <div className="flex flex-wrap items-center justify-end gap-2">
+              <div className="col-start-2 flex flex-wrap items-center gap-2 sm:col-start-auto sm:justify-end">
                 {type !== 'materials' && (
                   <button type="button" onClick={() => togglePub(x)} className={`rounded-full px-3 pb-1 pt-0.5 text-[14px] font-extrabold ${pub ? 'bg-[#E3F4E6] text-[#1E6B30]' : 'bg-papel text-tinta2'}`} title="Cambiar estado">
                     {pub ? 'Publicado' : 'Borrador'}

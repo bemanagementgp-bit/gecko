@@ -24,7 +24,7 @@ function Hotspot({ h, p, n, open, onOpen, onClose, from }) {
   return (
     <div data-spot className={`absolute ${open ? 'z-30' : 'z-10'}`} style={{ left: `${h.x}%`, top: `${h.y}%` }} onMouseEnter={onOpen} onMouseLeave={onClose}>
       <button type="button" onClick={open ? onClose : onOpen} aria-expanded={open} aria-label={`${n}. ${p.name}`}
-        className="relative grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-naranja text-[15px] font-black text-negro shadow-[0_0_0_4px_rgba(255,255,255,.9)]">
+        className="relative grid h-9 w-9 -translate-x-1/2 before:absolute before:-inset-1.5 before:content-[''] -translate-y-1/2 place-items-center rounded-full bg-naranja text-[15px] font-black text-negro shadow-[0_0_0_4px_rgba(255,255,255,.9)]">
         <span className="absolute inset-0 animate-ping rounded-full bg-naranja/60 motion-reduce:hidden" />
         <span className="relative">{n}</span>
       </button>

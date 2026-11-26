@@ -35,7 +35,7 @@ export default function Gallery({ product, variant = 0 }) {
         {slides.length > 1 && <span className="absolute bottom-3 right-3 bg-negro px-2 pb-0.5 text-[14px] font-bold tabular-nums text-blanco">{idx + 1} / {slides.length}</span>}
       </div>
       {slides.length > 1 && (
-        <div className="grid grid-cols-4 gap-3" role="tablist" aria-label="Fotos del producto">
+        <div className="grid grid-cols-5 gap-2 sm:gap-3" role="tablist" aria-label="Fotos del producto">
           {slides.map((t, k) => (
             <button key={k} type="button" role="tab" aria-selected={k === idx} aria-label={`Foto ${k + 1}`} onClick={() => pick(k)}
               className={`frame relative aspect-square overflow-hidden [--chaflan:10px] transition-opacity ${k === idx ? 'outline-3 outline-offset-2 outline-naranja' : 'opacity-60 hover:opacity-100'}`}>

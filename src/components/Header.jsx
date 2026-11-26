@@ -63,6 +63,10 @@ export default function Header({ minimal = false }) {
   useLayoutEffect(() => { const t = setTimeout(toActive, 50); return () => clearTimeout(t) }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useGSAP(() => {
+    // página nueva: la barra arranca visible (si en la anterior se había escondido al bajar, quedaba oculta)
+    gsap.killTweensOf(root.current)
+    gsap.set(root.current, { yPercent: 0 })
+    document.documentElement.style.setProperty('--hdr', 'var(--nav-space)')
     gsap.set(bar.current, { scaleX: 0, transformOrigin: '0 50%' })
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => gsap.set(bar.current, { scaleX: s.progress }) })
     ScrollTrigger.create({ start: 40, end: 'max', onToggle: (s) => setCompact(s.isActive) })

@@ -13,7 +13,7 @@ const tones = {
 // Botón o link con la huella que avanza al pasar el cursor.
 export function Button({ to, href, tone = 'dark', size = 'md', className = '', children, foot = true, ...rest }) {
   const sz = size === 'lg' ? 'px-7 pb-3.5 pt-2.5 text-[22px]' : size === 'sm' ? 'px-4 pb-2 pt-1.5 text-[16px]' : 'px-5 pb-2.5 pt-1.5 text-[19px]'
-  const cls = `group inline-flex items-center gap-2.5 rounded-full font-extrabold transition-colors duration-200 disabled:opacity-40 ${tones[tone]} ${sz} ${className}`
+  const cls = `group inline-flex min-h-11 items-center gap-2.5 rounded-full font-extrabold transition-colors duration-200 disabled:opacity-40 ${tones[tone]} ${sz} ${className}`
   const inner = (
     <>
       <span>{children}</span>
