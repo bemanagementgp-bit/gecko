@@ -2,13 +2,11 @@ import { Link } from 'react-router'
 import { site, waLink } from '../config'
 import { services } from '../data/services'
 import { Logo } from './Brand'
-import { Waves } from './Patterns'
 
 export default function Footer({ minimal = false }) {
   const year = new Date().getFullYear()
   return (
     <footer className="relative overflow-hidden bg-naranja text-negro">
-      <Waves color="rgba(217,217,217,.55)" count={18} />
       <div className="wrap relative grid gap-12 py-16">
         {!minimal && (
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">

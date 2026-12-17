@@ -27,7 +27,7 @@ function Mosaic({ images }) {
     if (reduceMotion()) return
     gsap.utils.toArray('[data-col]', root.current).forEach((col, i) => {
       const dir = i % 2 ? 1 : -1
-      gsap.fromTo(col, { yPercent: dir > 0 ? -50 : 0 }, { yPercent: dir > 0 ? 0 : -50, duration: 38 + i * 8, ease: 'none', repeat: -1 })
+      gsap.fromTo(col, { yPercent: dir > 0 ? -50 : 0 }, { yPercent: dir > 0 ? 0 : -50, duration: 76 + i * 16, ease: 'none', repeat: -1 })
     })
   }, { scope: root })
   const cols = [0, 1, 2].map((c) => images.filter((_, i) => i % 3 === c))

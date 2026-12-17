@@ -50,7 +50,7 @@ function Hero() {
         <div data-hero-copy className="grid gap-7">
           <p data-hero-fade className="eyebrow !text-[17px] text-blanco">{site.tagline} · {site.city}</p>
           <h1 data-hero-title className="display max-w-[10ch]">Diseñamos. Fabricamos. Instalamos.</h1>
-          <p data-hero-fade className="lead max-w-[38ch]">Comunicación visual y espacios comerciales. Diseño, taller y montaje bajo un mismo techo.</p>
+          <p data-hero-fade className="lead max-w-[38ch]">Comunicación visual para empresas y comercios. Diseño, fabricación y montaje en un solo lugar.</p>
           <div data-hero-fade className="flex flex-wrap gap-3">
             <Button to="/contacto" tone="dark" size="lg">Contanos tu proyecto</Button>
             <Button to="/proyectos" tone="ghost" size="lg">Ver proyectos</Button>
@@ -73,7 +73,7 @@ function Clientes() {
     <section className="border-b border-linea bg-blanco py-8">
       <div className="wrap mb-4 flex flex-wrap items-baseline justify-between gap-3">
         <p className="eyebrow text-hondo">Marcas que ya dejaron su huella con nosotros</p>
-        <Link to="/proyectos" className="-my-2.5 inline-block py-2.5 text-[16px] font-bold underline underline-offset-4 hover:text-hondo">Ver {projects.length} obras</Link>
+        <Link to="/proyectos" className="-my-2.5 inline-block py-2.5 text-[16px] font-bold underline underline-offset-4 hover:text-hondo">Ver todas las obras</Link>
       </div>
       <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <div className="flex w-max animate-[cinta_60s_linear_infinite] items-center gap-10 pr-10 motion-reduce:animate-none">
@@ -108,7 +108,7 @@ function Perfiles() {
               </div>
               <div className="grid gap-2">
                 <b className={`text-[21px] leading-tight ${hover === i ? 'text-naranja' : 'text-hondo'}`}>{p.title}</b>
-                <span className="mt-2 text-[17px] font-extrabold underline decoration-2 underline-offset-4">{p.cta} →</span>
+                <span className="mt-2 text-[17px] font-extrabold underline decoration-2 underline-offset-4">{p.cta}{"\u00a0"}→</span>
               </div>
             </button>
           ))}
@@ -151,7 +151,7 @@ function Servicios() {
               <div className="grid gap-3 p-6">
                 <h3 className="text-[34px] transition-colors group-hover:text-hondo">{s.name}</h3>
                 <p className="text-[18px] text-tinta2">{s.intro}</p>
-                <span className="mt-2 text-[18px] font-extrabold">Ver {s.name.toLowerCase()} →</span>
+                <span className="mt-2 text-[18px] font-extrabold">Ver {s.name.toLowerCase()}{"\u00a0"}→</span>
               </div>
             </Link>
           ))}

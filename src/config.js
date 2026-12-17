@@ -5,12 +5,12 @@ export const site = {
   claim: 'Diseñamos. Fabricamos. Instalamos.',
   whatsapp: import.meta.env.VITE_WHATSAPP || '5492215857686', // WhatsApp de gecko: 221 585 7686
   phone: '221 585 7686',
-  email: 'hola@gecko.estudio', // TODO: confirmar casilla
-  instagram: 'gecko.estudio',
+  email: 'gecko@geckoestudio.ar',
+  instagram: 'gecko.comunicacionvisual',
   city: 'La Plata, Buenos Aires',
-  address: 'Dirección del taller', // TODO: dirección real para retiro y mapa
-  hours: 'Lunes a viernes de 9 a 18 h', // TODO: confirmar horario de retiro
-  url: 'https://gecko.estudio', // TODO: dominio definitivo
+  address: 'Calle 72 N° 1823, e/ 131 y 132',
+  hours: 'Lunes a viernes de 9 a 18 h',
+  url: 'https://geckoestudio.ar',
 }
 
 export const waLink = (text = '') =>

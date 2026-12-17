@@ -59,6 +59,7 @@ export function ProjectForm({ item, set }) {
       <Section title="Publicación">
         <Toggle {...f('published')} label="Publicado en el sitio" />
         <Field label="Destacado en la home" hint="1 = el primero. Vacío = no se destaca."><Num {...f('featured')} min={1} /></Field>
+        <Field label="Orden en los casos de su unidad" hint="En la página de la unidad se ven 3 casos. 1, 2 o 3 = esta obra va en ese lugar. Vacío = se completa con las demás."><Num {...f('unitOrder')} min={1} /></Field>
       </Section>
     </>
   )

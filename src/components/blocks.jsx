@@ -51,7 +51,7 @@ export function ProcessSteps({ steps, dark = false }) {
           <li key={b} className="grid content-start gap-2 pr-4">
             <span data-dot className="grid h-11 w-11 place-items-center rounded-full bg-naranja text-[20px] font-black text-negro">{i + 1}</span>
             <b className="text-[24px] leading-[1.05]">{b}</b>
-            <span className={`text-[18px] ${dark ? 'text-humo' : 'text-tinta2'}`}>{s}</span>
+            {s && <span className={`text-[18px] ${dark ? 'text-humo' : 'text-tinta2'}`}>{s}</span>}
           </li>
         ))}
       </ol>
@@ -109,7 +109,7 @@ export function Faq({ items }) {
 export function CtaBand({ title, text, cta = 'Hablemos de tu proyecto', to = '/contacto' }) {
   return (
     <section className="relative overflow-hidden bg-negro text-blanco">
-      <Waves color="rgba(241,90,36,.55)" count={22} />
+      <Waves color="rgba(241,90,36,.16)" count={22} />
       <div className="wrap relative grid gap-6 py-[clamp(72px,10vw,140px)]">
         <h2 data-split className="max-w-[16ch] text-[clamp(44px,7vw,100px)] font-black">{title}</h2>
         {text && <p data-reveal className="max-w-[48ch] text-[clamp(19px,1.7vw,23px)] text-humo">{text}</p>}

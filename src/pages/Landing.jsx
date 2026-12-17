@@ -7,6 +7,8 @@ import { Foot } from '../components/Brand'
 import { Button, SectionHead } from '../components/ui'
 import { Waves, Truchet } from '../components/Patterns'
 import { ProjectCard, ProcessSteps, BeforeAfter, Faq } from '../components/blocks'
+import Etapas from '../components/Etapas'
+import { isGenerated } from '../lib/media'
 import LeadForm from '../components/LeadForm'
 
 // Una landing por público de campaña. El gancho repite la frase del anuncio de Meta Ads.
@@ -14,11 +16,19 @@ const landings = {
   arquitectos: {
     title: 'Para arquitectos y diseñadores',
     hook: '¿Tenés el proyecto diseñado pero necesitás quién lo produzca?',
-    sub: 'Materializamos proyectos de estudios con precisión: detalle constructivo, fabricación en taller propio e instalación en obra.',
+    sub: 'Ejecutamos el proyecto de tu estudio cuidando cada detalle constructivo, con fabricación en taller propio e instalación en obra.',
     pains: [
-      ['Tolerancias que se respetan', 'Leemos tus planos, hacemos los de detalle y validamos antes de cortar.'],
-      ['Un solo interlocutor', 'Diseño industrial, gráfica, taller y montaje en el mismo equipo.'],
+      ['Mostranos tu proyecto', 'Leemos tus planos y ajustamos los detalles constructivos para llevarlo a obra.'],
+      ['Un solo interlocutor', 'Resolvemos íntegramente la fachada, desde que nos mostrás tus planos hasta el montaje en obra.'],
       ['Tu diseño, tu crédito', 'Ejecutamos sin cambiar la idea. Vos seguís siendo el autor del proyecto.'],
+    ],
+    // La idea es del estudio; la ejecución es nuestra.
+    stepsTitle: 'De tus planos a la obra.',
+    steps: [
+      ['Mostranos tu diseño', 'Nos contactás y nos compartís los planos de tu proyecto.'],
+      ['Vamos a la obra', 'Relevamos el espacio en el lugar para tomar medidas y armar una cotización precisa.'],
+      ['Hacemos los ajustes necesarios', 'Revisamos juntos los aspectos técnicos, materiales y detalles constructivos antes de producir.'],
+      ['Fabricamos e instalamos', 'Producimos en nuestro taller de La Plata y hacemos el montaje final en obra.'],
     ],
     proof: (p) => p.rubro === 'Ejecución para estudios' || p.unit === 'arquigrafia',
     fileHint: 'Planos, renders o memoria técnica (PDF, DWG, imágenes)',
@@ -27,12 +37,21 @@ const landings = {
   comercios: {
     title: 'Para comercios y locales',
     hook: 'Tu local puede estar vendiendo menos por cómo se ve.',
-    sub: 'Renovamos fachadas, carteles e interiores de comercios, clínicas, farmacias y gastronomía. Del frente del local al último detalle interior.',
+    sub: 'Te ayudamos a llegar mejor a tus clientes potenciando cómo se ve tu negocio. Nos ocupamos de todo, desde lo más grande a lo más chico: fachadas, cartelería, señalética, gráfica, vinilos y stickers. Todo resuelto en un solo lugar, sin que tengas que lidiar con varios proveedores.',
     pains: [
-      ['Que te vean desde la esquina', 'Cartelería y fachada pensadas para frenar a quien pasa.'],
+      ['Que te vean de lejos', 'Cartelería y diseños de fachadas que captan la atención de quien pasa.'],
       ['Sin cerrar el local', 'Planificamos la instalación para que sigas atendiendo.'],
-      ['Todo resuelto en un lugar', 'Diseño, fabricación e instalación. No coordinás cinco proveedores.'],
+      ['Todo resuelto en un solo lugar', 'Diseño, fabricación e instalación con un solo proveedor.'],
     ],
+    // El diseño se presupuesta aparte: es un trabajo con etapas propias.
+    steps: [
+      ['Nos contás tu idea'],
+      ['Te presupuestamos diseño y ejecución por separado'],
+      ['Te presentamos la propuesta y realizamos los cambios necesarios'],
+      ['Fabricamos e instalamos'],
+    ],
+    // Obra que muestra el proceso de diseño, del boceto a la obra terminada.
+    etapas: 'farmacia-garcia',
     proof: (p) => p.unit === 'arquigrafia' && p.rubro !== 'Ejecución para estudios',
     fileHint: 'Fotos del local actual o referencias que te gusten',
     beforeAfter: true,
@@ -66,6 +85,9 @@ export default function Landing({ k }) {
   useReveal(root, [k])
   const proof = projects.filter(L.proof).slice(0, 3)
   const ba = projects.find((p) => p.before && p.after)
+  // Las etapas con imagen de ejemplo (IA) se muestran como "falta la foto" hasta tener el boceto o plano real.
+  const etapas = (L.etapas && projects.find((p) => p.slug === L.etapas)?.etapas || [])
+    .map((e) => (!e.video && isGenerated(e.image) ? { ...e, image: '', missing: true } : e))
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
@@ -111,6 +133,8 @@ export default function Landing({ k }) {
         </div>
       </section>
 
+      {etapas.length > 0 && <Etapas etapas={etapas} title="Del boceto a la obra." />}
+
       {L.beforeAfter && (
         <section className="bg-papel py-[clamp(56px,8vw,110px)]">
           <div className="wrap grid gap-8">
@@ -122,8 +146,8 @@ export default function Landing({ k }) {
 
       <section className="bg-negro py-[clamp(56px,8vw,110px)] text-blanco">
         <div className="wrap grid gap-12">
-          <SectionHead dark eyebrow="Cómo trabajamos" title="Diseñamos. Fabricamos. Instalamos." />
-          <ProcessSteps dark steps={steps} />
+          <SectionHead dark eyebrow="Cómo trabajamos" title={L.stepsTitle || 'Diseñamos. Fabricamos. Instalamos.'} />
+          <ProcessSteps dark steps={L.steps || steps} />
         </div>
       </section>
 

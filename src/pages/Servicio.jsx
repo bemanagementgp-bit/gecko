@@ -38,7 +38,8 @@ export default function Servicio({ slug }) {
   }, { scope: root, dependencies: [slug], revertOnUpdate: true })
 
   const { projects, products } = usePublic()
-  const related = projects.filter((p) => p.unit === slug)
+  // los casos elegidos en el panel ("Orden en los casos de su unidad") van primero
+  const related = projects.filter((p) => p.unit === slug).sort((a, b) => (a.unitOrder || 99) - (b.unitOrder || 99))
   // primero los productos que se usaron en obras de esta unidad, después los de sus categorías
   const used = [...new Set(related.flatMap((p) => p.products || []))].map((s) => products.find((x) => x.slug === s)).filter(Boolean)
   const shop = [...new Set([...used, ...products.filter((p) => shopCats[slug]?.includes(p.category))])].slice(0, 4)
@@ -59,12 +60,16 @@ export default function Servicio({ slug }) {
         <div className="wrap grid gap-10">
           <SectionHead eyebrow="Qué hacemos" title={`Todo lo de ${s.name.toLowerCase()}, en un solo lugar.`} />
           <div data-items className="grid gap-3.5 sm:grid-cols-2">
-            {s.items.map(([t], i) => (
-              <div key={t} data-item className="frame grid grid-cols-[auto_1fr] items-center gap-4 bg-papel p-5">
+            {s.items.map(([t, , to], i) => {
+              const inner = <>
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-negro text-naranja"><Foot className="h-7 w-7" style={{ rotate: `${45 + i * 30}deg` }} /></span>
-                <h3 className="self-center text-[28px]">{t}</h3>
-              </div>
-            ))}
+                <h3 className="self-center text-[28px]">{t}{to && <span className="text-hondo">{'\u00a0'}→</span>}</h3>
+              </>
+              const cls = 'frame grid grid-cols-[auto_1fr] items-center gap-4 bg-papel p-5'
+              return to
+                ? <Link key={t} to={to} data-item className={`${cls} transition-colors hover:bg-linea`}>{inner}</Link>
+                : <div key={t} data-item className={cls}>{inner}</div>
+            })}
           </div>
         </div>
       </section>

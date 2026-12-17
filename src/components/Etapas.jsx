@@ -4,6 +4,7 @@ import { isGenerated } from '../lib/media'
 import { Foot } from './Brand'
 import Img from './Img'
 import { VideoLoop } from './Video'
+import { Truchet } from './Patterns'
 
 // "Del diseño a la obra": etapas del proyecto. En pantallas anchas la sección se fija
 // y las etapas pasan en horizontal con el scroll; una huella marca el avance.
@@ -41,7 +42,12 @@ export default function Etapas({ etapas, title = 'Del diseño a la obra.' }) {
           {etapas.map((e, i) => (
             <li key={i} data-etapa className="grid content-start gap-4 lg:w-[min(520px,40vw)]">
               <div className="frame relative aspect-[4/3] overflow-hidden bg-carbon [--chaflan:20px]">
-                {e.video ? <VideoLoop src={e.video} label={e.title} /> : <Img src={e.image} alt={e.title} sizes="(min-width: 1024px) 40vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />}
+                {e.missing ? (
+                  <div className="absolute inset-0 grid place-items-center p-6 text-center">
+                    <div className="absolute inset-0 opacity-35"><Truchet combo="negro" size={22} /></div>
+                    <p className="relative bg-negro px-4 pb-2 pt-1.5 text-[20px] font-extrabold leading-tight">Foto en camino.<br /><span className="text-[17px] font-bold text-humo">Acá va el {e.title.toLowerCase() === 'diseño' ? 'boceto o render' : 'plano'} real de esta etapa.</span></p>
+                  </div>
+                ) : e.video ? <VideoLoop src={e.video} label={e.title} /> : <Img src={e.image} alt={e.title} sizes="(min-width: 1024px) 40vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />}
                 {!e.video && isGenerated(e.image) && <span className="absolute bottom-2 right-2 bg-negro/75 px-2 pb-0.5 text-[13px] font-bold text-humo">Imagen ilustrativa</span>}
               </div>
               <div data-in className="flex items-center gap-3">
