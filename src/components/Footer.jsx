@@ -12,7 +12,7 @@ export default function Footer({ minimal = false }) {
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div className="grid content-start gap-4">
               <Logo className="h-12 w-auto justify-self-start text-blanco" />
-              <p className="max-w-[30ch] text-[22px] font-bold leading-tight">{site.tagline}. Materializamos tus ideas.</p>
+              <p className="max-w-[30ch] text-[22px] font-bold leading-tight">{site.tagline}. Ejecutamos tus ideas.</p>
             </div>
             <FooterCol title="Servicios" links={services.map((s) => [s.path, s.name])} />
             <FooterCol title="gecko" links={[['/proyectos', 'Proyectos'], ['/taller', 'Taller y equipo'], ['/tienda', 'Tienda'], ['/contacto', 'Contacto']]} />

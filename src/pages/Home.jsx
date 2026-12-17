@@ -246,7 +246,7 @@ export default function Home() {
       <Hero />
       <Clientes />
       <Perfiles />
-      <Marquee words={['Diseñamos', 'Fabricamos', 'Instalamos', 'Soluciones creativas', 'Materializamos tus ideas']} />
+      <Marquee words={['Diseñamos', 'Fabricamos', 'Instalamos', 'Soluciones creativas', 'Ejecutamos tus ideas']} />
       <Servicios />
       <Destacados />
       <TallerTeaser />

@@ -42,7 +42,7 @@ export const services = [
       ['Fachadas', 'Diseño, fabricación e instalación de frentes comerciales.'],
       ['Cartelería', 'Corpóreos, cajas de luz, señalética interior y exterior.'],
       ['Equipamiento comercial', 'Mostradores, exhibidores y mobiliario a medida.'],
-      ['Solo ejecución', 'Materializamos proyectos de estudios a partir de planos o renders.'],
+      ['Solo ejecución', 'Ejecutamos proyectos de estudios a partir de planos o renders.'],
     ],
     steps: [
       ['Brief técnico', 'Planos, renders o ideas base. Definimos el alcance.'],
