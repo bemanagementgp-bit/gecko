@@ -80,7 +80,7 @@ function Clientes() {
           {[...names, ...names].map((n, i) => (
             <span key={i} className="flex items-center gap-10 whitespace-nowrap text-[clamp(24px,2.6vw,34px)] font-black text-negro/80">
               {logos[n]
-                ? <img src={imgSrc(logos[n], 640)} alt={n} loading="lazy" className="h-[clamp(36px,3.6vw,52px)] w-auto max-w-[200px] object-contain opacity-75 [filter:brightness(0)]" />
+                ? <img src={imgSrc(logos[n], 640)} alt={n} loading="lazy" className="h-[clamp(44px,4.4vw,64px)] w-auto max-w-[210px] object-contain opacity-75 [filter:brightness(0)]" />
                 : n}
               <Foot className="h-5 w-5 rotate-90 text-naranja" />
             </span>

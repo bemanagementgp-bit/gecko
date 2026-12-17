@@ -1,6 +1,13 @@
 // Logos de los clientes para la cinta de la home. Se muestran en gris oscuro.
 // La clave es el campo "Cliente" de la obra. Si la obra tiene su propio logo cargado en el panel, se usa ese.
-// Archivos en public/media/clientes: SVG o PNG sin fondo.
-export const clientLogos = {}
+// Archivos en public/media/clientes: SVG o PNG sin fondo. Los clientes sin logo se muestran con su nombre.
+// TODO gecko: faltan Farmacia Roux, Club Rambla, Amalaya, Cala, Crayón, Grupo Tannat, Crêperie y Pro Láser Solution.
+export const clientLogos = {
+  'Farmacia García': '/media/clientes/farmacia-garcia.png',
+  'Farmacia Sánchez': '/media/clientes/farmacia-sanchez.png',
+  'Club de campo Campos de la Enriqueta': '/media/clientes/campos-de-la-enriqueta.png',
+  'Concesionaria Chevrolet': '/media/clientes/chevrolet.svg',
+  COLFARMA: '/media/clientes/colfarma.svg',
+}
 
 export const logoFor = (project) => project.logo || clientLogos[project.client] || ''
