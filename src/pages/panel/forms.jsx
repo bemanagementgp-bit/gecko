@@ -27,6 +27,7 @@ export function ProjectForm({ item, set }) {
       <Section title="Datos de la obra" help="Lo que aparece en la tarjeta y en la cabecera del proyecto.">
         <Field label="Título *"><Text {...f('title')} placeholder="Farmacia García" /></Field>
         <Field label="Cliente"><Text {...f('client')} /></Field>
+        <Field label="Logo del cliente" hint="PNG sin fondo o SVG. En la cinta de clientes de la home se ve en gris."><ImageField {...f('logo')} /></Field>
         <Field label="Unidad"><Select {...f('unit')} options={units} /></Field>
         <Field label="Rubro" hint="Se usa para filtrar en Proyectos. Ej.: Salud, Gastronomía."><Text {...f('rubro')} /></Field>
         <Field label="Año"><Num {...f('year')} /></Field>

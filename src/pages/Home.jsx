@@ -4,6 +4,8 @@ import { gsap, SplitText, useGSAP } from '../lib/gsap'
 import { useReveal } from '../lib/motion'
 import { site, money } from '../config'
 import { services, profiles } from '../data/services'
+import { logoFor } from '../data/clientes'
+import { imgSrc } from '../lib/media'
 import { usePublic } from '../lib/content'
 import { VideoLoop } from '../components/Video'
 import Img from '../components/Img'
@@ -46,7 +48,7 @@ function Hero() {
       <Waves walker="rgba(255,255,255,.55)" />
       <div className="wrap relative grid items-center gap-10 pb-[clamp(56px,8vw,120px)] pt-[calc(var(--nav-space)+clamp(40px,6vw,96px))] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div data-hero-copy className="grid gap-7">
-          <p data-hero-fade className="eyebrow text-negro">{site.tagline} · {site.city}</p>
+          <p data-hero-fade className="eyebrow !text-[17px] text-blanco">{site.tagline} · {site.city}</p>
           <h1 data-hero-title className="display max-w-[10ch]">Diseñamos. Fabricamos. Instalamos.</h1>
           <p data-hero-fade className="lead max-w-[38ch]">Comunicación visual y espacios comerciales. Diseño, taller y montaje bajo un mismo techo.</p>
           <div data-hero-fade className="flex flex-wrap gap-3">
@@ -66,6 +68,7 @@ function Clientes() {
   const { projects } = usePublic()
   const names = [...new Set(projects.map((p) => p.client).filter(Boolean))]
   if (names.length < 4) return null
+  const logos = Object.fromEntries(names.map((n) => [n, projects.filter((p) => p.client === n).map(logoFor).find(Boolean)]))
   return (
     <section className="border-b border-linea bg-blanco py-8">
       <div className="wrap mb-4 flex flex-wrap items-baseline justify-between gap-3">
@@ -76,7 +79,10 @@ function Clientes() {
         <div className="flex w-max animate-[cinta_60s_linear_infinite] items-center gap-10 pr-10 motion-reduce:animate-none">
           {[...names, ...names].map((n, i) => (
             <span key={i} className="flex items-center gap-10 whitespace-nowrap text-[clamp(24px,2.6vw,34px)] font-black text-negro/80">
-              {n}<Foot className="h-5 w-5 rotate-90 text-naranja" />
+              {logos[n]
+                ? <img src={imgSrc(logos[n], 640)} alt={n} loading="lazy" className="h-[clamp(36px,3.6vw,52px)] w-auto max-w-[200px] object-contain opacity-75 [filter:brightness(0)]" />
+                : n}
+              <Foot className="h-5 w-5 rotate-90 text-naranja" />
             </span>
           ))}
         </div>
@@ -118,12 +124,22 @@ const headers = {
   frame: <div className="absolute inset-0 bg-naranja"><div className="frame absolute inset-5 bg-blanco [--chaflan:30px]"><Truchet combo="gris" size={18} /></div></div>,
 }
 
-// Obra que representa a cada unidad en la home.
-const unitCover = { 'produccion-grafica': 'grupo-tannat', arquigrafia: 'farmacia-garcia', 'pop-retail': 'amalaya' }
+// Foto de cada unidad en la home: una imagen fija o la portada de una obra.
+// null = todavía no hay foto; se muestra un cartel de "foto en camino".
+const unitCover = { 'produccion-grafica': { src: '/media/taller/impresion-uv' }, arquigrafia: { project: 'farmacia-garcia' }, 'pop-retail': null }
+
+function FotoEnCamino() {
+  return (
+    <div className="absolute inset-0 grid place-items-center bg-papel">
+      <div className="absolute inset-0 opacity-70"><Truchet combo="gris" size={22} /></div>
+      <p className="relative bg-negro px-4 pb-2 pt-1.5 text-center text-[18px] font-extrabold leading-tight text-blanco">Fotos en camino.<br /><span className="font-bold text-humo">Estamos preparando las imágenes de esta unidad.</span></p>
+    </div>
+  )
+}
 
 function Servicios() {
   const { projects } = usePublic()
-  const covers = Object.fromEntries(Object.entries(unitCover).map(([u, slug]) => [u, (projects.find((x) => x.slug === slug) || projects.find((x) => x.unit === u))?.cover]))
+  const covers = Object.fromEntries(Object.entries(unitCover).map(([u, c]) => [u, c && (c.src || (projects.find((x) => x.slug === c.project) || projects.find((x) => x.unit === u))?.cover)]))
   return (
     <section className="border-b border-linea bg-papel py-[clamp(64px,9vw,120px)]">
       <div className="wrap grid gap-10">
@@ -131,7 +147,7 @@ function Servicios() {
         <div data-reveal="stagger" className="grid gap-4 lg:grid-cols-3">
           {services.map((s) => (
             <Link key={s.slug} to={s.path} className="frame group grid bg-blanco transition-transform duration-500 ease-gecko hover:-translate-y-1.5">
-              <div className="relative h-56 overflow-hidden bg-blanco">{covers[s.slug] ? <><Img src={covers[s.slug]} alt="" sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-gecko group-hover:scale-105" /><span className="absolute inset-x-0 bottom-0 h-1.5 bg-naranja" /></> : headers[s.pattern]}</div>
+              <div className="relative h-56 overflow-hidden bg-blanco">{covers[s.slug] ? <><Img src={covers[s.slug]} alt="" sizes="(min-width: 1024px) 33vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-gecko group-hover:scale-105" /><span className="absolute inset-x-0 bottom-0 h-1.5 bg-naranja" /></> : unitCover[s.slug] === null ? <FotoEnCamino /> : headers[s.pattern]}</div>
               <div className="grid gap-3 p-6">
                 <h3 className="text-[34px] transition-colors group-hover:text-hondo">{s.name}</h3>
                 <p className="text-[18px] text-tinta2">{s.intro}</p>
