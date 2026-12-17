@@ -36,7 +36,7 @@ const landings = {
   },
   comercios: {
     title: 'Para comercios y locales',
-    hook: 'Tu local puede estar vendiendo menos por cómo se ve.',
+    hook: 'Tu marca puede estar vendiendo menos por cómo se muestra.',
     sub: 'Te ayudamos a llegar mejor a tus clientes potenciando cómo se ve tu negocio. Nos ocupamos de todo, desde lo más grande a lo más chico: fachadas, cartelería, señalética, gráfica, vinilos y stickers. Todo resuelto en un solo lugar, sin que tengas que lidiar con varios proveedores.',
     pains: [
       ['Que te vean de lejos', 'Cartelería y diseños de fachadas que captan la atención de quien pasa.'],
