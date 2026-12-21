@@ -357,6 +357,34 @@ export const projects = [
     clips: ['/media/p/pro-laser/recorrido'], materials: ['vinilo-impreso'], products: ['ploteo-vehicular'],
     hotspots: [{ x: 60, y: 55, product: 'ploteo-vehicular' }], published: true,
   },
+  // P.O.P.: fotos de la carpeta "Randazzo" de Drive. TODO gecko: confirmar textos y materiales.
+  {
+    slug: 'chevrolet-sonic', title: 'Lanzamiento Chevrolet Sonic', client: 'Concesionaria Chevrolet', unit: 'pop-retail', rubro: 'Automotriz', year: 2026, unitOrder: 1,
+    summary: 'Activación en salón: una cabeza escultórica a gran escala y un exhibidor con letras corpóreas para presentar el Sonic.',
+    necesidad: 'Presentar el Sonic en el salón con una pieza que hiciera visible la campaña "No te lo vas a poder sacar de la cabeza".',
+    proceso: 'Fabricamos en el taller la cabeza por capas y el exhibidor con el logo y el nombre del modelo en volumen, y armamos todo en el salón.',
+    resultado: 'La idea de la campaña, convertida en una pieza que se recorre y se fotografía.',
+    cover: P('chevrolet-sonic', 'cover'), gallery: ['letras', 'activacion', 'taller'].map((n) => P('chevrolet-sonic', n)),
+    materials: [], products: ['letras-corporeas'], published: true,
+  },
+  {
+    slug: 'chevrolet-spark-captiva', title: 'Nuevo Spark y Nueva Captiva', client: 'Concesionaria Chevrolet', unit: 'pop-retail', rubro: 'Automotriz', year: 2026, unitOrder: 2,
+    summary: 'Exhibidores de salón con letras corpóreas y gráfica de piso para dos lanzamientos de Chevrolet.',
+    necesidad: 'Que cada modelo nuevo tuviera su propio lugar dentro del salón de ventas.',
+    proceso: 'Fabricamos las letras y los logos en volumen, los montamos sobre bases negras y sumamos gráfica de piso.',
+    resultado: 'Dos lanzamientos con presencia propia, en un mismo sistema de exhibición.',
+    cover: P('chevrolet-spark-captiva', 'cover'), gallery: ['captiva', 'piso', 'taller'].map((n) => P('chevrolet-spark-captiva', n)),
+    materials: [], products: ['letras-corporeas'], published: true,
+  },
+  {
+    slug: 'grupo-randazzo', title: 'Kit de activaciones Grupo Randazzo', client: 'Grupo Randazzo', unit: 'pop-retail', rubro: 'Automotriz', year: 2026, unitOrder: 3,
+    summary: 'Fondo de marca y cubos gráficos para eventos y activaciones.',
+    necesidad: 'Llevar la marca del grupo a eventos y acciones fuera del salón.',
+    proceso: 'Produjimos un fondo de marca con estructura y un juego de cubos con la gráfica del grupo.',
+    resultado: 'Un conjunto de piezas de marca para distintas acciones.',
+    cover: P('grupo-randazzo', 'cover'), gallery: ['cubos', 'cubos-2'].map((n) => P('grupo-randazzo', n)),
+    materials: [], products: [], published: true,
+  },
 ]
 
 // Reels editados (public/media/reels). title: cómo se muestran en el sitio.

@@ -10,7 +10,7 @@ import { imgSrc } from '../lib/media'
 // Tarjeta de proyecto: el frame se abre, la foto se acerca y sube el nombre del caso.
 export function ProjectCard({ p, i = 0, size = 'md' }) {
   return (
-    <Link to={`/proyectos/${p.slug}`} className="group grid gap-3 focus-visible:outline-none">
+    <Link to={`/proyectos/${p.slug}`} className="group grid content-start gap-3 focus-visible:outline-none">
       <div className="frame relative overflow-hidden bg-negro [--chaflan:18px] transition-[clip-path] duration-500 ease-gecko group-hover:[--chaflan:44px] group-focus-visible:[--chaflan:44px]">
         <Photo src={p.cover} alt={p.title} variant={i} frame={false} ratio={size === 'lg' ? 'aspect-[16/10]' : 'aspect-[4/3]'}
           className="transition-transform duration-700 ease-gecko group-hover:scale-[1.06]" />

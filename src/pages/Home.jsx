@@ -126,7 +126,7 @@ const headers = {
 
 // Foto de cada unidad en la home: una imagen fija o la portada de una obra.
 // null = todavía no hay foto; se muestra un cartel de "foto en camino".
-const unitCover = { 'produccion-grafica': { src: '/media/taller/impresion-uv' }, arquigrafia: { project: 'farmacia-garcia' }, 'pop-retail': null }
+const unitCover = { 'produccion-grafica': { src: '/media/taller/impresion-uv' }, arquigrafia: { project: 'farmacia-garcia' }, 'pop-retail': { src: '/media/p/chevrolet-spark-captiva/cover' } }
 
 function FotoEnCamino() {
   return (
