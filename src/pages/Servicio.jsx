@@ -89,7 +89,7 @@ export default function Servicio({ slug }) {
               <Button to={`/proyectos?unidad=${slug}`} tone="ghost">Ver todos</Button>
             </div>
             <div data-reveal="stagger" className="grid gap-x-5 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
-              {related.slice(0, 3).map((p, i) => <ProjectCard key={p.slug} p={p} i={i} />)}
+              {related.slice(0, slug === 'produccion-grafica' ? 6 : 3).map((p, i) => <ProjectCard key={p.slug} p={p} i={i} />)}
             </div>
           </div>
         </section>
