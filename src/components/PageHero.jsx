@@ -104,8 +104,8 @@ export default function PageHero({ eyebrow, title, lead, media, stats = [], chil
       const tl = gsap.timeline({ delay: 0.7 })
       tl.from('[data-media]', { scale: 1.12, opacity: 0, duration: 1.6, ease: 'power3.out' }, 0)
       SplitText.create(root.current.querySelector('[data-hero-title]'), {
-        type: 'words,chars', mask: 'words', autoSplit: true,
-        onSplit: (self) => tl.from(self.chars, { yPercent: 115, stagger: 0.018, duration: 0.9, ease: 'power4.out' }, 0.2),
+        type: 'words,chars', mask: 'words', wordsClass: 'split-word', autoSplit: true,
+        onSplit: (self) => tl.from(self.chars, { yPercent: 130, stagger: 0.018, duration: 0.9, ease: 'power4.out' }, 0.2),
       })
       tl.from('[data-hero-fade]', { y: 26, opacity: 0, stagger: 0.08, duration: 0.8 }, 0.6)
       tl.from('[data-stat]', { y: 30, opacity: 0, stagger: 0.1, duration: 0.7 }, 0.9)

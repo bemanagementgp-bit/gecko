@@ -57,6 +57,8 @@
 }
 
 .split-line { padding-bottom: .08em; }
+/* La máscara de cada palabra deja lugar a las colas de la g, j, p, q e y. */
+.split-word-mask { padding-bottom: .2em; margin-bottom: -.2em; }
 /* Migas de pan: área táctil cómoda sin cambiar el diseño */
 nav[aria-label="Ruta"] a { display: inline-block; padding-block: 11px; margin-block: -11px; }
 @keyframes cinta { to { transform: translateX(-50%); } }

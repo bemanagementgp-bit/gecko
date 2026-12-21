@@ -50,7 +50,7 @@ export function ProjectForm({ item, set }) {
       </Section>
       <Section title="Lo que usamos" help="Los productos aparecen en la barra lateral del proyecto y en la tienda como &quot;Usado en esta obra&quot;.">
         <Field label="Productos usados" wide><Chips {...f('products')} options={products} /></Field>
-        <Field label="Materiales" wide><Chips {...f('materials')} options={materials} /></Field>
+        <Field label="Materiales" wide hint={item.materials?.length ? '' : 'Falta elegir los materiales de esta obra. Hasta entonces, la página del proyecto no los muestra.'}><Chips {...f('materials')} options={materials} /></Field>
         <Field label="Puntos sobre la portada" wide><HotspotEditor image={item.cover} {...f('hotspots')} products={used} /></Field>
       </Section>
       <Section title="Videos" help="Reels ya publicados del estudio que cuentan esta obra.">

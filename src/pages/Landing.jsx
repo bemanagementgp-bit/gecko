@@ -36,8 +36,8 @@ const landings = {
   },
   comercios: {
     title: 'Para comercios y locales',
-    hook: 'Tu marca puede estar vendiendo menos por cómo se muestra.',
-    sub: 'Te ayudamos a llegar mejor a tus clientes potenciando cómo se ve tu negocio. Nos ocupamos de todo, desde lo más grande a lo más chico: fachadas, cartelería, señalética, gráfica, vinilos y stickers. Todo resuelto en un solo lugar, sin que tengas que lidiar con varios proveedores.',
+    hook: 'Te ayudamos a llegar mejor a tus clientes potenciando cómo se ve tu negocio.',
+    sub: 'Nos ocupamos de todo, desde lo más grande a lo más chico: fachadas, cartelería, señalética, gráfica, vinilos y stickers. Todo resuelto en un solo lugar, sin que tengas que lidiar con varios proveedores.',
     pains: [
       ['Que te vean de lejos', 'Cartelería y diseños de fachadas que captan la atención de quien pasa.'],
       ['Sin cerrar el local', 'Planificamos la instalación para que sigas atendiendo.'],
@@ -94,8 +94,8 @@ export default function Landing({ k }) {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const tl = gsap.timeline({ delay: 0.75 })
       SplitText.create('[data-hook]', {
-        type: 'words', mask: 'words', autoSplit: true,
-        onSplit: (self) => tl.from(self.words, { yPercent: 110, stagger: 0.05, duration: 0.9, ease: 'power4.out' }, 0),
+        type: 'words', mask: 'words', wordsClass: 'split-word', autoSplit: true,
+        onSplit: (self) => tl.from(self.words, { yPercent: 125, stagger: 0.05, duration: 0.9, ease: 'power4.out' }, 0),
       })
       tl.from('[data-hero-fade]', { y: 24, opacity: 0, stagger: 0.1, duration: 0.7 }, 0.4)
     })

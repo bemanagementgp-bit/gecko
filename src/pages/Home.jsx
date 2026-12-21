@@ -35,8 +35,8 @@ function Hero() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const tl = gsap.timeline({ delay: 0.75 })
       SplitText.create('[data-hero-title]', {
-        type: 'words,chars', mask: 'words', autoSplit: true,
-        onSplit: (self) => tl.from(self.chars, { yPercent: 115, stagger: 0.02, duration: 0.9, ease: 'power4.out' }, 0),
+        type: 'words,chars', mask: 'words', wordsClass: 'split-word', autoSplit: true,
+        onSplit: (self) => tl.from(self.chars, { yPercent: 130, stagger: 0.02, duration: 0.9, ease: 'power4.out' }, 0),
       })
       tl.from('[data-hero-fade]', { y: 26, opacity: 0, stagger: 0.08, duration: 0.8 }, 0.5)
       gsap.to('[data-hero-copy]', { yPercent: -14, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
