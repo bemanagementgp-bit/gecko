@@ -66,9 +66,10 @@ function Consulta({ x, onStatus, onRemove }) {
 export default function Consultas() {
   const { mode } = useContent()
   const [list, setList] = useState(null)
+  const [aviso, setAviso] = useState(true)
   const [error, setError] = useState('')
   const [filter, setFilter] = useState('')
-  const load = () => listLeads().then((l) => { setList(l); setError('') }).catch((e) => setError(e.message))
+  const load = () => listLeads().then((r) => { setList(r.leads); setAviso(r.aviso); setError('') }).catch((e) => setError(e.message))
   useEffect(() => { if (mode === 'turso') load() }, [mode])
 
   const status = async (id, s) => {
@@ -85,6 +86,7 @@ export default function Consultas() {
         {mode === 'turso' && <button type="button" onClick={load} className="text-[17px] font-bold underline underline-offset-4">Actualizar</button>}
       </div>
       {mode !== 'turso' && <p className="text-[18px] text-tinta2">Las consultas se guardan cuando la base de datos está conectada.</p>}
+      {list && !aviso && <p className="rounded-xl bg-[#FFF0E9] p-4 text-[17px]"><b>El aviso por email no está activado.</b> Las consultas nuevas se ven solo acá.</p>}
       {error && <p role="alert" className="font-bold text-hondo">{error}</p>}
       {list && (
         <div className="flex flex-wrap gap-2">

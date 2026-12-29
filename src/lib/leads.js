@@ -44,6 +44,6 @@ export async function sendLead({ origen, perfil, datos, archivos = [] }) {
 }
 
 // ── panel ──
-export const listLeads = () => call('/api/leads').then((r) => r.leads)
+export const listLeads = () => call('/api/leads') // { leads, aviso }
 export const setLeadStatus = (id, status) => post('/api/leads', { action: 'status', id, status })
 export const removeLead = (id) => post('/api/leads', { action: 'remove', id })

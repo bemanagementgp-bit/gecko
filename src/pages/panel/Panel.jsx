@@ -184,7 +184,7 @@ function Editor({ type, slug }) {
 function Home() {
   const c = useContent()
   const [nuevas, setNuevas] = useState(0)
-  useEffect(() => { if (c.mode === 'turso') listLeads().then((l) => setNuevas(l.filter((x) => x.status === 'Nueva').length)).catch(() => {}) }, [c.mode])
+  useEffect(() => { if (c.mode === 'turso') listLeads().then((r) => setNuevas(r.leads.filter((x) => x.status === 'Nueva').length)).catch(() => {}) }, [c.mode])
   const cards = Object.entries(TYPES).map(([k, T]) => ({ k, T, n: c[k].length, drafts: c[k].filter((x) => x.published === false).length }))
   return (
     <div className="grid gap-6">

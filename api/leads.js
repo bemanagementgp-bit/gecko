@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import { db, handle, body, requireLogin, httpError, sign, same } from '../server/db.js'
+import { avisar, avisoActivo } from '../server/aviso.js'
 
 // Consultas de los formularios del sitio.
 // POST {action: 'create', …}          → guarda la consulta (público) y devuelve { id, token }
@@ -30,6 +31,7 @@ async function create(c, req, b) {
   const id = randomBytes(9).toString('hex')
   const data = { origen: text(b.origen, 160), perfil: text(b.perfil, 60), pagina: text(b.pagina, 200), eventId: text(b.eventId, 80), utm: flat(b.utm, 300), datos }
   await c.execute({ sql: 'insert into leads (id, data, status, source, created_at) values (?, ?, ?, ?, ?)', args: [id, JSON.stringify(data), STATUS[0], source, new Date().toISOString()] })
+  await avisar(id, data)
   return { ok: true, id, token: fileToken(id, Date.now() + HOUR) }
 }
 
@@ -73,6 +75,7 @@ export default handle(async (req, res) => {
     ], 'read')
     return res.status(200).json({
       ok: true,
+      aviso: avisoActivo(),
       leads: leads.rows.map((r) => ({
         ...JSON.parse(r.data), id: r.id, status: r.status, fecha: r.created_at,
         archivos: files.rows.filter((f) => f.lead_id === r.id).map((f) => ({ id: f.id, name: f.name, size: Number(f.size) })),
