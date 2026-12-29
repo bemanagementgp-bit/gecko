@@ -11,6 +11,7 @@ export function useReveal(scope, deps = []) {
     const mm = gsap.matchMedia()
     mm.add(calm, () => {
       const root = scope.current
+      if (!root) return // la página todavía espera el contenido de la base
       root.querySelectorAll('[data-split]').forEach((el) => {
         SplitText.create(el, {
           type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,

@@ -19,6 +19,11 @@ export function db() {
       published integer not null default 1, sort integer not null default 0, updated_at text,
       primary key (type, slug))`,
     `create table if not exists media (key text primary key, bytes blob not null, mime text not null, created_at text)`,
+    `create table if not exists leads (
+      id text primary key, data text not null, status text not null, source text not null, created_at text not null)`,
+    `create table if not exists lead_files (
+      id text primary key, lead_id text not null, name text not null, size integer not null, bytes blob not null)`,
+    'create index if not exists lead_files_lead on lead_files (lead_id)',
   ], 'write').catch((e) => { schema = null; throw e })
   return schema.then(() => client)
 }
@@ -29,8 +34,8 @@ export const httpError = (status, message) => Object.assign(new Error(message), 
 const COOKIE = 'gecko_panel'
 const MAX_AGE = 60 * 60 * 24 * 30
 const secret = () => env('PANEL_SECRET') || env('TURSO_AUTH_TOKEN') || 'dev'
-const sign = (v) => createHmac('sha256', secret()).update(v).digest('base64url')
-const same = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y) }
+export const sign = (v) => createHmac('sha256', secret()).update(v).digest('base64url')
+export const same = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y) }
 
 // Acceso simple: un usuario y una contraseña, definidos en PANEL_USER y PANEL_PASSWORD
 // (en Vercel y en .env.local; no van en el código porque el repositorio es público).

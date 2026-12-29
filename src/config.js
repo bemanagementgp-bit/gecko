@@ -10,7 +10,9 @@ export const site = {
   city: 'La Plata, Buenos Aires',
   address: 'Calle 72 N° 1823, e/ 131 y 132',
   hours: 'Lunes a viernes de 9 a 18 h',
-  url: 'https://geckoestudio.ar',
+  // Dirección pública de esta web. En geckoestudio.ar hoy está el sistema de gestión: cuando el dominio
+  // pase a esta web, definir VITE_SITE_URL=https://geckoestudio.ar en Vercel y volver a publicar.
+  url: (import.meta.env.VITE_SITE_URL || 'https://geckoweb.vercel.app').replace(/\/$/, ''),
 }
 
 export const waLink = (text = '') =>

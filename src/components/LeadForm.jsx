@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
-import { sendLead } from '../lib/leads'
+import { leadWaLink, sendLead } from '../lib/leads'
 import { profiles } from '../data/services'
 import { Foot } from './Brand'
 import { Button } from './ui'
@@ -51,6 +51,8 @@ export default function LeadForm({ origen, perfil: fixed, fileHint = 'Render, pl
   const [files, setFiles] = useState([])
   const [status, setStatus] = useState('idle') // idle | sending | done | error
   const [error, setError] = useState('')
+  const [wa, setWa] = useState('') // la consulta como mensaje de WhatsApp
+  const [sinSubir, setSinSubir] = useState([])
   const root = useRef(null)
   const feet = useRef(null)
   const set = (k) => (v) => setD((x) => ({ ...x, [k]: v?.target ? v.target.value : v }))
@@ -76,15 +78,18 @@ export default function LeadForm({ origen, perfil: fixed, fileHint = 'Render, pl
     if (!valid) return
     if (step < steps.length - 1) return go(1)
     setStatus('sending'); setError('')
+    const label = profiles.find((p) => p.key === perfil)?.label || perfil
+    const lead = {
+      origen, perfil,
+      datos: { Perfil: label, 'Tipo de proyecto': d.tipo.join(', '), Detalle: d.detalle, Plazo: d.plazo, Presupuesto: d.presupuesto, Ubicación: d.ubicacion, Nombre: d.nombre, 'Empresa / estudio': d.empresa, Teléfono: d.telefono, Email: d.email },
+      archivos: files,
+    }
     try {
-      const label = profiles.find((p) => p.key === perfil)?.label || perfil
-      await sendLead({
-        origen, perfil,
-        datos: { Perfil: label, 'Tipo de proyecto': d.tipo.join(', '), Detalle: d.detalle, Plazo: d.plazo, Presupuesto: d.presupuesto, Ubicación: d.ubicacion, Nombre: d.nombre, 'Empresa / estudio': d.empresa, Teléfono: d.telefono, Email: d.email },
-        archivos: files,
-      })
+      const r = await sendLead(lead)
+      setSinSubir(r.sinSubir); setWa(leadWaLink(lead, r.sinSubir))
       setStatus('done')
     } catch (err) {
+      setWa(leadWaLink(lead, files.map((f) => f.name)))
       setError(err.message); setStatus('error')
     }
   }
@@ -99,6 +104,8 @@ export default function LeadForm({ origen, perfil: fixed, fileHint = 'Render, pl
           <Foot className="h-10 w-10 text-naranja" />
           <h3 className="text-[36px]">¡Dejaste tu huella!</h3>
           <p className="text-[19px] text-tinta2">Recibimos tu consulta. Te respondemos por el medio que nos dejaste.</p>
+          {sinSubir.length > 0 && <p className="break-words text-[17px] font-bold">No pudimos adjuntar: {sinSubir.join(', ')}. Mandalos por WhatsApp.</p>}
+          <a href={wa} target="_blank" rel="noopener" className="text-[18px] font-bold underline underline-offset-4">{sinSubir.length > 0 ? 'Enviar los archivos por WhatsApp' : 'Seguir la charla por WhatsApp'}</a>
         </div>
       </div>
     )
@@ -154,7 +161,7 @@ export default function LeadForm({ origen, perfil: fixed, fileHint = 'Render, pl
         )}
       </div>
 
-      {error && <p role="alert" className="font-bold text-hondo">{error}</p>}
+      {error && <p role="alert" className="font-bold text-hondo">{error} <a href={wa} target="_blank" rel="noopener" className="underline underline-offset-4">Enviarla por WhatsApp</a></p>}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         {step > 0 ? <button type="button" onClick={() => go(-1)} className="text-[18px] font-bold underline-offset-4 hover:underline">← Volver</button> : <span />}

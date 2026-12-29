@@ -5,6 +5,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import sharp from 'sharp'
 
 const DIST = path.resolve('dist')
 const { render, site, services, seed } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
@@ -36,8 +37,41 @@ const indexables = [
 // Se dibujan pero no van al sitemap: landings de campaña y carrito.
 const otras = ['/para-arquitectos', '/para-comercios', '/para-marcas', '/tienda/carrito']
 
-const plantilla = await fs.readFile(path.join(DIST, 'index.html'), 'utf8')
-await fs.writeFile(path.join(DIST, 'app.html'), plantilla)
+// index.html trae los datos del taller con el dominio definitivo: se pasa al que esté publicado hoy.
+const plantilla = (await fs.readFile(path.join(DIST, 'index.html'), 'utf8')).replaceAll('"https://geckoestudio.ar/', `"${site.url}/`)
+
+// Foto de la vista previa en WhatsApp y redes: 1200 × 630 en JPG (varias apps no muestran WebP).
+const metaFoto = (archivo) => [
+  `<meta property="og:image" content="${site.url}${archivo}">`,
+  '<meta property="og:image:width" content="1200">',
+  '<meta property="og:image:height" content="630">',
+  '<meta name="twitter:card" content="summary_large_image">',
+]
+async function leerFoto(base) {
+  if (base.startsWith('/media/')) return fs.readFile(path.join(DIST, `${base}-1600.webp`))
+  const id = base.match(/^\/api\/media\/([a-z0-9]+)$/)?.[1]
+  if (!id) throw new Error(`ruta no reconocida: ${base}`)
+  const { db } = await import('../server/db.js')
+  const { rows } = await (await db()).execute({ sql: 'select bytes from media where key = ?', args: [`${id}-1600.webp`] })
+  return Buffer.from(rows[0].bytes)
+}
+const fotos = new Map() // ruta → /og/….jpg
+await fs.mkdir(path.join(DIST, 'og'), { recursive: true })
+await Promise.all([
+  ...projects.filter((x) => x.published !== false).map((x) => [`/proyectos/${x.slug}`, x.cover]),
+  ...products.filter((x) => x.published !== false).map((x) => [`/tienda/${x.slug}`, x.images?.[0]]),
+].filter(([, base]) => base).map(async ([ruta, base]) => {
+  try {
+    const archivo = `/og/${ruta.slice(1).replace('/', '-')}.jpg`
+    await sharp(await leerFoto(base)).resize(1200, 630, { fit: 'cover' }).flatten({ background: '#ffffff' }).jpeg({ quality: 78, mozjpeg: true }).toFile(path.join(DIST, archivo))
+    fotos.set(ruta, archivo)
+  } catch (e) {
+    console.warn(`prerender: sin foto propia para ${ruta}, se usa la general.`, e.message)
+  }
+}))
+
+// La cáscara también lleva vista previa: la usan los proyectos y productos creados después del build.
+await fs.writeFile(path.join(DIST, 'app.html'), plantilla.replace('</head>', () => `  ${['<title data-prerender>gecko</title>', '<meta property="og:title" content="gecko">', ...metaFoto('/og.jpg')].join('\n    ')}\n  </head>`))
 
 // React deja <title>, <meta> y <link> adelante del contenido: acá pasan al <head>.
 function armar(html, ruta) {
@@ -54,6 +88,7 @@ function armar(html, ruta) {
     `<meta property="og:title" content="${titulo.replace(/"/g, '&quot;')}">`,
     desc && `<meta property="og:description" content="${desc}">`,
     ruta && `<meta property="og:url" content="${site.url}${ruta}">`,
+    ...metaFoto(fotos.get(ruta) || '/og.jpg'),
   ].filter(Boolean)
   return plantilla
     .replace('</head>', () => `  ${[...seo, ...og].join('\n    ')}\n  </head>`)
@@ -73,5 +108,6 @@ await escribir('404.html', armar(await render('/pagina-inexistente', initial)).r
 
 const urls = indexables.map((r) => `  <url><loc>${site.url}${r}</loc></url>`).join('\n')
 await escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
+await escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`)
 console.log(`prerender: ${indexables.length + otras.length} páginas, contenido ${initial ? 'de la base' : 'inicial'}`)
 process.exit(0)

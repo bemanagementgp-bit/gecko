@@ -60,7 +60,7 @@ export default function Proyecto() {
   const [spot, setSpot] = useState(null)
   const [active, setActive] = useState(null)
   const [lb, setLb] = useState(null)
-  useReveal(root, [slug])
+  useReveal(root, [slug, !p])
 
   useEffect(() => { setSpot(null); setLb(null) }, [slug])
   useEffect(() => { if (p) track('ViewContent', { content_ids: [p.slug], content_type: 'project', content_category: p.unit }) }, [p])
@@ -71,7 +71,7 @@ export default function Proyecto() {
       gsap.from('[data-cover]', { '--chaflan': '40%', duration: 1.4, delay: 0.7, ease: 'power4.out' })
       gsap.from('[data-spot]', { scale: 0, duration: 0.6, stagger: 0.12, delay: 1.5, ease: 'back.out(3)' })
     })
-  }, { scope: root, dependencies: [slug], revertOnUpdate: true })
+  }, { scope: root, dependencies: [slug, !p], revertOnUpdate: true })
 
   const kit = useMemo(() => (p?.products || []).map((s) => c.products.find((x) => x.slug === s)).filter(Boolean), [p, c.products])
   const mats = useMemo(() => (p?.materials || []).map((s) => c.materials.find((x) => x.slug === s)).filter(Boolean), [p, c.materials])

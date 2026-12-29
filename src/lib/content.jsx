@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import * as seed from '../data/seed'
+import { call, post, toB64 } from './api'
 import { resizeToWebp } from './media'
 
 // Contenido editable del sitio: proyectos, productos y materiales.
@@ -7,15 +8,6 @@ import { resizeToWebp } from './media'
 // trabaja en "modo demo" y los cambios quedan en este navegador (localStorage) sobre el contenido inicial.
 export const TYPES = ['projects', 'products', 'materials']
 const DEMO_KEY = 'gecko-cms-v1'
-
-async function call(path, opts = {}) {
-  const r = await fetch(path, { credentials: 'same-origin', ...opts, headers: { 'Content-Type': 'application/json', ...opts.headers } })
-  const json = (r.headers.get('content-type') || '').includes('json') ? await r.json() : null
-  if (!r.ok || !json) throw Object.assign(new Error(json?.error || 'No pudimos conectar con el servidor.'), { status: r.status, offline: !json })
-  return json
-}
-const post = (path, data) => call(path, { method: 'POST', body: JSON.stringify(data) })
-const toB64 = (blob) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(blob) })
 
 const withOrder = (list) => list.map((x, i) => ({ published: true, ...x, order: x.order ?? (x.featured ? x.featured - 100 : i) }))
 const base = () => ({ projects: withOrder(seed.projects), products: withOrder(seed.products), materials: withOrder(seed.materials) })

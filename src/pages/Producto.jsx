@@ -8,7 +8,7 @@ import { pushRecent, getRecent } from '../lib/recent'
 import { money, site } from '../config'
 import { usePublic } from '../lib/content'
 import { priceFor, unitsFor, optionsLabel, isQuote } from '../lib/catalog'
-import { sendLead } from '../lib/leads'
+import { leadWaLink, sendLead } from '../lib/leads'
 import Img from '../components/Img'
 import { Foot } from '../components/Brand'
 import { Button } from '../components/ui'
@@ -72,31 +72,37 @@ function Tabs({ p }) {
   )
 }
 
-// Pedido de cotización para productos a medida: va al CRM (o a WhatsApp) con las opciones elegidas.
+// Pedido de cotización para productos a medida: se guarda en el panel con las opciones elegidas.
 function QuoteForm({ p, options, file, obra }) {
   const [d, setD] = useState({ nombre: '', contacto: '', detalle: '' })
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
+  const [wa, setWa] = useState('')
+  const [sinSubir, setSinSubir] = useState([])
   const set = (k) => (e) => setD((x) => ({ ...x, [k]: e.target.value }))
   const valid = d.nombre.trim().length > 1 && d.contacto.trim().length > 5
   const send = async (e) => {
     e.preventDefault()
     if (!valid) return
     setStatus('sending'); setError('')
+    const lead = {
+      origen: `Cotización · ${p.name}`, perfil: 'tienda',
+      datos: { Producto: p.name, ...options, 'Obra de referencia': obra?.title, Detalle: d.detalle, Nombre: d.nombre, Contacto: d.contacto },
+      archivos: file ? [file] : [],
+    }
     try {
-      await sendLead({
-        origen: `Cotización · ${p.name}`, perfil: 'tienda',
-        datos: { Producto: p.name, ...options, 'Obra de referencia': obra?.title, Detalle: d.detalle, Nombre: d.nombre, Contacto: d.contacto },
-        archivos: file ? [file] : [],
-      })
+      const r = await sendLead(lead)
+      setSinSubir(r.sinSubir); setWa(leadWaLink(lead, r.sinSubir))
       setStatus('done')
-    } catch (err) { setError(err.message); setStatus('idle') }
+    } catch (err) { setWa(leadWaLink(lead, file ? [file.name] : [])); setError(err.message); setStatus('idle') }
   }
   if (status === 'done') {
     return (
       <div className="frame grid gap-2 bg-naranja p-5 text-negro [--chaflan:14px]">
         <b className="text-[24px]">¡Recibimos tu pedido!</b>
         <span className="text-[17px]">Te escribimos con la propuesta para {p.name.toLowerCase()}.</span>
+        {sinSubir.length > 0 && <span className="break-words text-[17px] font-bold">No pudimos adjuntar {sinSubir.join(', ')}. Mandalo por WhatsApp.</span>}
+        <a href={wa} target="_blank" rel="noopener" className="text-[17px] font-bold underline underline-offset-4">Seguir por WhatsApp</a>
       </div>
     )
   }
@@ -107,7 +113,7 @@ function QuoteForm({ p, options, file, obra }) {
       <input id="q-nombre" value={d.nombre} onChange={set('nombre')} autoComplete="name" placeholder="Nombre *" className="field text-negro" />
       <input id="q-contacto" value={d.contacto} onChange={set('contacto')} autoComplete="tel" placeholder="WhatsApp o email *" className="field text-negro" />
       <textarea id="q-detalle" rows={3} value={d.detalle} onChange={set('detalle')} placeholder="Medidas, cantidad, dónde va, plazo" className="field resize-y text-negro" />
-      {error && <p role="alert" className="font-bold text-naranja">{error}</p>}
+      {error && <p role="alert" className="font-bold text-naranja">{error} <a href={wa} target="_blank" rel="noopener" className="underline underline-offset-4">Enviarlo por WhatsApp</a></p>}
       <Button type="submit" tone="orange" size="lg" disabled={!valid || status === 'sending'} className="justify-center">{status === 'sending' ? 'Enviando…' : 'Enviar pedido'}</Button>
     </form>
   )
@@ -126,7 +132,7 @@ export default function Producto() {
   const [file, setFile] = useState(null)
   const [barVisible, setBarVisible] = useState(false)
   const cart = useCart()
-  useReveal(root, [slug])
+  useReveal(root, [slug, !p])
 
   useEffect(() => { setSel([]); setQty(1); setFile(null) }, [slug])
   useEffect(() => {

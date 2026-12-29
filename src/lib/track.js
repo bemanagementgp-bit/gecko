@@ -10,6 +10,7 @@ function loadScript(src) {
 }
 
 export function initTracking() {
+  utm() // se guarda al entrar: al navegar por el sitio los parámetros desaparecen de la dirección
   if (PIXEL && !window.fbq) {
     const fbq = function () { fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments) }
     fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = []
@@ -33,8 +34,7 @@ const gaName = {
 }
 
 // Un event_id compartido permite a Meta deduplicar el evento del navegador con el que mande CAPI desde el servidor.
-export function track(event, params = {}) {
-  const eventID = `${event}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+export function track(event, params = {}, eventID = `${event}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`) {
   if (window.fbq) window.fbq('track', event, params, { eventID })
   if (window.gtag) window.gtag('event', gaName[event] || event, params)
   if (import.meta.env.DEV) console.info('[track]', event, params)
@@ -48,7 +48,7 @@ export function utm() {
     if (saved) return saved
     const q = new URLSearchParams(location.search)
     const data = Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].filter((k) => q.get(k)).map((k) => [k, q.get(k)]))
-    sessionStorage.setItem('gecko-utm', JSON.stringify(data))
+    if (Object.keys(data).length) sessionStorage.setItem('gecko-utm', JSON.stringify(data))
     return data
   } catch {
     return {}

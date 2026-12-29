@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, useNavigate, useParams } from 'react-router'
 import { useContent } from '../../lib/content'
 import { imgSrc } from '../../lib/media'
+import { listLeads } from '../../lib/leads'
 import { slugify } from '../../lib/catalog'
 import { Logo } from '../../components/Brand'
 import { ProjectForm, ProductForm, MaterialForm, blank } from './forms'
+import Consultas from './Consultas'
 
 const TYPES = {
   projects: { label: 'Proyectos', one: 'proyecto', title: 'title', thumb: (x) => x.cover, sub: (x) => [x.client, x.rubro, x.year].filter(Boolean).join(' · '), url: (x) => `/proyectos/${x.slug}`, Form: ProjectForm },
@@ -181,10 +183,13 @@ function Editor({ type, slug }) {
 
 function Home() {
   const c = useContent()
+  const [nuevas, setNuevas] = useState(0)
+  useEffect(() => { if (c.mode === 'turso') listLeads().then((l) => setNuevas(l.filter((x) => x.status === 'Nueva').length)).catch(() => {}) }, [c.mode])
   const cards = Object.entries(TYPES).map(([k, T]) => ({ k, T, n: c[k].length, drafts: c[k].filter((x) => x.published === false).length }))
   return (
     <div className="grid gap-6">
       <h1 className="text-[44px]">Panel de contenido</h1>
+      {nuevas > 0 && <Link to="/panel/consultas" className="rounded-xl bg-naranja p-5 text-[22px] font-extrabold">{nuevas === 1 ? 'Hay 1 consulta nueva' : `Hay ${nuevas} consultas nuevas`} →</Link>}
       <div className="grid gap-4 sm:grid-cols-3">
         {cards.map(({ k, T, n, drafts }) => (
           <Link key={k} to={`/panel/${k}`} className="grid gap-1 rounded-xl border-[1.5px] border-linea bg-blanco p-5 hover:border-negro">
@@ -212,7 +217,7 @@ export default function Panel() {
   const { type, slug } = useParams()
   const [menu, setMenu] = useState(false)
   useEffect(() => { document.documentElement.classList.remove('lenis', 'lenis-smooth') }, [])
-  const valid = useMemo(() => !type || TYPES[type], [type])
+  const valid = useMemo(() => !type || type === 'consultas' || TYPES[type], [type])
   if (c.mode === 'loading' || (c.mode === 'turso' && c.session === undefined)) return <div className="grid min-h-screen place-items-center bg-naranja text-[20px] font-bold">Cargando…</div>
   if (c.mode === 'turso' && !c.session) return <Login />
   return (
@@ -221,7 +226,7 @@ export default function Panel() {
       <meta name="robots" content="noindex" />
       <aside className={`fixed inset-y-0 left-0 z-30 w-[260px] flex-col gap-1 bg-negro p-5 text-blanco md:sticky md:top-0 md:flex md:h-screen ${menu ? 'flex' : 'hidden'}`}>
         <Link to="/panel" className="mb-6"><Logo className="h-8 w-auto text-blanco" /></Link>
-        {Object.entries(TYPES).map(([k, T]) => (
+        {[['consultas', { label: 'Consultas' }], ...Object.entries(TYPES)].map(([k, T]) => (
           <NavLink key={k} to={`/panel/${k}`} onClick={() => setMenu(false)} className={({ isActive }) => `rounded-lg px-3 py-2 text-[19px] font-bold ${isActive ? 'bg-naranja text-negro' : 'hover:bg-carbon'}`}>{T.label}</NavLink>
         ))}
         <div className="mt-auto grid gap-2 text-[16px]">
@@ -237,7 +242,7 @@ export default function Panel() {
         <Banner />
         {c.error && <p className="bg-[#FFF0E9] px-5 py-2 font-bold text-hondo">{c.error}</p>}
         <main className="mx-auto max-w-[1000px] p-5 md:p-8">
-          {!valid ? <p>Sección inexistente.</p> : !type ? <Home /> : slug ? <Editor key={`${type}/${slug}`} type={type} slug={slug} /> : <List type={type} />}
+          {!valid ? <p>Sección inexistente.</p> : !type ? <Home /> : type === 'consultas' ? <Consultas /> : slug ? <Editor key={`${type}/${slug}`} type={type} slug={slug} /> : <List type={type} />}
         </main>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { loadEnv } from 'vite'
 const routes = [
   [/^\/api\/content\/?$/, '/api/content.js', () => ({})],
   [/^\/api\/auth\/?$/, '/api/auth.js', () => ({})],
+  [/^\/api\/leads\/?$/, '/api/leads.js', () => ({})],
   [/^\/api\/upload\/?$/, '/api/upload.js', () => ({})],
   [/^\/api\/media\/([^/]+)$/, '/api/media/[file].js', (m) => ({ file: decodeURIComponent(m[1]) })],
 ]
