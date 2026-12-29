@@ -24,8 +24,9 @@ const sortList = (l) => [...l].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
 
 const Ctx = createContext(null)
 
-export function ContentProvider({ children }) {
-  const [data, setData] = useState(base)
+// initial: contenido de la base que carga el prerenderizado; en el navegador arranca con el inicial.
+export function ContentProvider({ children, initial }) {
+  const [data, setData] = useState(() => initial || base())
   const [mode, setMode] = useState('loading') // loading → turso | demo
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')

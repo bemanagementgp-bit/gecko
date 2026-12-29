@@ -41,6 +41,7 @@ export default function Carrito() {
   return (
     <div ref={root}>
       <title>Carrito · Tienda · gecko</title>
+      <meta name="robots" content="noindex" />
       <section className="bg-blanco pb-[clamp(56px,8vw,110px)] pt-[clamp(24px,4vw,56px)]">
         <div className="wrap grid gap-8">
           <nav aria-label="Ruta" className="text-[16px] font-bold text-tinta2"><Link to="/tienda" className="hover:text-hondo">← Seguir comprando</Link></nav>

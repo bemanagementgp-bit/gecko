@@ -5,6 +5,7 @@ import { gsap, ScrollTrigger, reduceMotion } from '../lib/gsap'
 import { track } from '../lib/track'
 import { C, trailURI } from '../lib/canvas'
 import { Iso } from '../components/Brand'
+import { site } from '../config'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import WhatsAppFab from '../components/WhatsAppFab'
@@ -65,12 +66,19 @@ function useRouteChange(curtain) {
   }, [pathname, hash, curtain])
 }
 
+// La dirección oficial de cada página, siempre en el dominio propio (aunque se abra desde vercel.app).
+function Canonical() {
+  const { pathname } = useLocation()
+  return <link rel="canonical" href={site.url + (pathname === '/' ? '/' : pathname.replace(/\/$/, ''))} />
+}
+
 export default function Shell({ minimal = false }) {
   const curtain = useRef(null)
   useLenis()
   useRouteChange(curtain)
   return (
     <>
+      <Canonical />
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-blanco focus:p-3">Saltar al contenido</a>
       <Header minimal={minimal} />
       <div aria-hidden="true" className="h-[var(--nav-space)]" />

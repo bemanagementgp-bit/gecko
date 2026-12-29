@@ -241,7 +241,7 @@ export default function Home() {
   useReveal(root)
   return (
     <div ref={root}>
-      <title>gecko · Diseñamos. Fabricamos. Instalamos.</title>
+      <title>gecko · Cartelería, fachadas y gráfica en La Plata</title>
       <meta name="description" content="Estudio y taller de comunicación visual en La Plata: producción gráfica, arquigrafía, fachadas, P.O.P. y retail. Diseño, fabricación e instalación." />
       <Hero />
       <Clientes />

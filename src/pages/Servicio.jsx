@@ -46,7 +46,7 @@ export default function Servicio({ slug }) {
 
   return (
     <div ref={root} key={slug}>
-      <title>{`${s.name} · gecko`}</title>
+      <title>{`${s.name} en La Plata · gecko`}</title>
       <meta name="description" content={s.intro} />
 
       <PageHero key={slug} eyebrow={s.name} title={s.headline} lead={s.intro} media={{ type: 'video', src: heroVideo[slug] }}

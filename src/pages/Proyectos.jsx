@@ -54,7 +54,7 @@ export default function Proyectos() {
 
   return (
     <div ref={root}>
-      <title>Proyectos · gecko</title>
+      <title>Fachadas, cartelería y stands: proyectos · gecko</title>
       <meta name="description" content="Fachadas, cartelería, stands, exhibidores y producción gráfica realizados por gecko." />
       <PageHero eyebrow="Proyectos" title="Cada proyecto, una huella en la ciudad."
         lead="Casos reales: qué necesitaba el cliente, cómo lo resolvimos y con qué productos."

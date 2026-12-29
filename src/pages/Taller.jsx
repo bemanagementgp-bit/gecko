@@ -66,7 +66,7 @@ export default function Taller() {
   useReveal(root)
   return (
     <div ref={root}>
-      <title>El taller · gecko</title>
+      <title>Taller de producción gráfica en La Plata · gecko</title>
       <meta name="description" content="gecko nace de la fusión de INOVO Industrial y ERRE Comunicación Visual. Diseño industrial y gráfico con taller propio en La Plata." />
 
       <PageHero eyebrow="El taller y el equipo" title="Dos marcas, una sola huella."

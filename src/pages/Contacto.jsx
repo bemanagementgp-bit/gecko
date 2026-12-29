@@ -20,7 +20,7 @@ export default function Contacto() {
   ]
   return (
     <div ref={root}>
-      <title>Contacto · gecko</title>
+      <title>Contacto y presupuestos en La Plata · gecko</title>
       <meta name="description" content="Contanos tu proyecto: fachadas, cartelería, P.O.P., stands o producción gráfica. gecko, La Plata." />
 
       <PageHero eyebrow="Contacto" title="Dejá tu huella."

@@ -76,7 +76,7 @@ export default function Tienda() {
 
   return (
     <div ref={root}>
-      <title>Tienda · gecko</title>
+      <title>Corpóreos, vinilos y stickers a medida: tienda · gecko</title>
       <meta name="description" content="Stickers, vinilos, señalética, acrílico y MDF cortado a medida y exhibidores. Comprá online y retirá en el taller o recibilo en tu casa." />
 
       <PageHero eyebrow="Tienda online" title="Pedilo online, lo hacemos en el taller."

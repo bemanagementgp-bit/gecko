@@ -1,4 +1,3 @@
-import { createBrowserRouter } from 'react-router'
 import Shell from './layouts/Shell'
 import { lazy, Suspense } from 'react'
 import Home from './pages/Home'
@@ -33,7 +32,8 @@ const Panel = page(() => import('./pages/panel/Panel'))
 // El panel vive fuera del layout del sitio y se descarga solo al entrar.
 const panel = <Suspense fallback={null}><Panel /></Suspense>
 
-export const router = createBrowserRouter([
+// Las usan el navegador (main.jsx) y el prerenderizado del build (entry-server.jsx).
+export const routes = [
   { path: '/panel', element: panel, errorElement: <ErrorPage /> },
   { path: '/panel/:type', element: panel },
   { path: '/panel/:type/:slug', element: panel },
@@ -64,4 +64,4 @@ export const router = createBrowserRouter([
       { path: '/para-marcas', element: <Landing k="marcas" /> },
     ],
   },
-])
+]
